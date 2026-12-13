@@ -59,10 +59,17 @@ img{display:block}
 .intro h1{font:800 clamp(26px,min(5.6vw,6vh),60px)/1.04 var(--hf);letter-spacing:-.02em;margin-top:clamp(14px,2.4vh,24px)}
 .intro h1 em,.sec h2 em,.cap h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro p{font:400 clamp(14px,1.9vh,18px)/1.55 var(--bf);color:var(--muted);margin-top:clamp(10px,1.6vh,16px);max-width:640px}
-.hint{margin-top:clamp(16px,3vh,30px);display:flex;flex-direction:column;align-items:center;gap:10px;font:600 10.5px/1 var(--bf);letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
-.hint i{width:22px;height:34px;border:1.5px solid rgba(221,163,255,.6);border-radius:12px;position:relative}
-.hint i::after{content:'';position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--acc);animation:wheel 1.6s infinite}
-@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+.hint{margin-top:clamp(14px,2.6vh,26px);display:flex;flex-direction:column;align-items:center;gap:14px;font:600 10.5px/1 var(--bf);letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.hint span{display:flex;align-items:center;gap:10px}
+.hint i{width:17px;height:27px;border:1.5px solid rgba(221,163,255,.6);border-radius:10px;position:relative}
+.hint i::after{content:'';position:absolute;left:50%;top:5px;width:3px;height:6px;border-radius:2px;background:var(--acc);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,10px)}}
+/* "Continue" buttons: play the film to the next chapter */
+.go{all:unset;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;gap:9px;padding:11px 16px 11px 18px;border-radius:999px;background:var(--grad);color:#fff;font:700 11.5px/1 var(--bf);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer;pointer-events:auto;box-shadow:0 10px 30px -12px rgba(203,1,255,.8);transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.go svg{width:14px;height:10px;transition:transform .25s}
+.go:hover{transform:translateY(-1px);box-shadow:0 14px 36px -12px #cb01ff}
+.go:hover svg{transform:translateX(3px)}
+.go:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,3,15,.55),rgba(7,3,15,0) 16%),radial-gradient(ellipse at 50% 50%,rgba(7,3,15,0) 58%,rgba(7,3,15,.5) 100%)}
 
 /* AR tags */
@@ -74,7 +81,7 @@ img{display:block}
 .tag.noring .ring{width:10px;height:10px;background:#fff;border:0;box-shadow:0 0 14px var(--acc),0 0 0 4px rgba(221,163,255,.25)}
 .tag.noring .ring::after{display:none}
 .tag .lead{position:absolute;left:0;top:0;height:1.5px;width:var(--L);transform-origin:0 50%;background:linear-gradient(90deg,transparent calc(var(--r) / 2),rgba(221,163,255,.95) calc(var(--r) / 2))}
-.tag .pill{position:absolute;left:0;top:0;white-space:nowrap;display:flex;align-items:center;gap:10px;padding:10px 15px 10px 13px;border-radius:14px;background:rgba(18,7,43,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(221,163,255,.3);box-shadow:0 14px 34px -14px rgba(0,0,0,.8);font:500 13px/1.25 var(--bf)}
+.tag .pill{position:absolute;left:0;top:0;white-space:nowrap;display:flex;align-items:center;gap:10px;padding:10px 15px 10px 13px;border-radius:14px;background:rgba(18,7,43,.9);border:1px solid rgba(221,163,255,.3);box-shadow:0 14px 34px -14px rgba(0,0,0,.8);font:500 13px/1.25 var(--bf)}
 .tag .pill i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
 .tag .pill b{font:700 13.5px/1.2 var(--hf)}
 .tag .pill span{color:var(--muted)}
@@ -94,12 +101,15 @@ img{display:block}
 .tag[data-side=ld] .pill{transform:translate(calc(var(--L) * -.788 - 6px),calc(var(--L) * .616)) translate(-100%,-50%) translateX(var(--sx,0px))}
 
 /* captions */
-.cap{position:absolute;left:clamp(16px,5vw,72px);bottom:clamp(22px,7vh,84px);width:min(450px,calc(100vw - 32px));padding:24px 26px 22px;border-radius:22px;background:linear-gradient(160deg,rgba(34,16,79,.88),rgba(18,7,43,.88));border:1px solid rgba(221,163,255,.2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 30px 80px -30px rgba(0,0,0,.85);opacity:0;visibility:hidden;pointer-events:none}
+.cap{position:absolute;left:clamp(16px,5vw,72px);bottom:clamp(22px,7vh,84px);width:min(450px,calc(100vw - 32px));padding:24px 26px 22px;border-radius:22px;background:linear-gradient(160deg,rgba(34,16,79,.94),rgba(18,7,43,.94));border:1px solid rgba(221,163,255,.2);box-shadow:0 30px 80px -30px rgba(0,0,0,.85);opacity:0;visibility:hidden;pointer-events:none}
 .cap .k{display:flex;align-items:center;gap:10px;font:600 11.5px/1 var(--bf);letter-spacing:.15em;text-transform:uppercase;color:var(--acc)}
 .cap .k::before{content:'';width:22px;height:1px;background:var(--acc)}
 .cap h2{font:800 clamp(23px,2.5vw,33px)/1.1 var(--hf);letter-spacing:-.015em;margin:12px 0 10px}
 .cap p{font:400 15px/1.58 var(--bf);color:var(--muted)}
 .cap .dev{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cf{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px}
+.cf .dev{margin-top:0;min-width:0}
+.cf .go{margin-left:auto}
 .cap .dev span{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(221,163,255,.18);font:500 12px/1 var(--bf)}
 .cap .dev img{width:28px;height:28px;object-fit:contain;border-radius:50%;background:radial-gradient(circle,#fff 55%,#e9e2f7);padding:3px}
 .cap.big h2{font-size:clamp(26px,3vw,40px)}
@@ -123,7 +133,7 @@ img{display:block}
 .shield .st svg{width:16px;height:16px}
 .shield h2{font:800 clamp(34px,5.2vw,68px)/1.02 var(--hf);letter-spacing:-.02em;margin-top:16px;text-shadow:0 10px 40px rgba(0,0,0,.6)}
 .shield .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.shield .chips span{padding:8px 13px;border-radius:999px;background:rgba(18,7,43,.72);border:1px solid rgba(91,227,161,.3);font:500 12.5px/1 var(--bf);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.shield .chips span{padding:8px 13px;border-radius:999px;background:rgba(18,7,43,.86);border:1px solid rgba(91,227,161,.3);font:500 12.5px/1 var(--bf)}
 .shield .chips span::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;box-shadow:0 0 8px var(--ok);vertical-align:1px}
 
 /* chapter rail */
@@ -204,6 +214,15 @@ img{display:block}
 footer{padding:34px clamp(18px,5vw,64px) 44px;border-top:1px solid var(--line);color:rgba(203,194,230,.72);font-size:12.5px;line-height:1.75}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 footer a{color:var(--muted)}
+/* back to top + the veil that hides the jump */
+#toTop{all:unset;box-sizing:border-box;position:fixed;right:clamp(14px,2.4vw,30px);bottom:clamp(14px,3vh,28px);z-index:55;display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border-radius:999px;background:rgba(34,16,79,.94);border:1px solid rgba(221,163,255,.4);color:#fff;font:700 11px/1 var(--bf);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility .35s,border-color .2s,background .2s;box-shadow:0 14px 36px -16px rgba(0,0,0,.9);-webkit-tap-highlight-color:transparent}
+#toTop.on{opacity:1;visibility:visible;transform:none}
+#toTop:hover{border-color:var(--acc);background:rgba(58,36,112,.96)}
+#toTop:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#toTop svg{width:10px;height:14px}
+#veil{position:fixed;inset:0;z-index:90;background:var(--bg);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
+#veil.on{opacity:1;visibility:visible}
+@media (max-width:640px){#toTop{padding:13px 14px;font-size:0;gap:0}}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media (max-width:1000px){.steps{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr;max-width:520px}.split .wrap{grid-template-columns:1fr;gap:36px}}
@@ -226,7 +245,7 @@ footer a{color:var(--muted)}
 
 <header class="top" id="top">
   <a class="brand" href="#" aria-label="IotaWorx home"><img src="assets/logo_white.png" alt="IotaWorx"></a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#devices">Devices</a><a href="#packages">Packages</a><a href="#care">Care</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#devices">Devices</a><a href="#packages">Packages</a><a href="#care">Care</a><a href="#contact">Contact</a><a href="https://shop.iotaworx.net" target="_blank" rel="noopener">Store <span aria-hidden="true">↗</span></a></nav>
   <a class="btn sm" href="#contact">Book a visit</a>
 </header>
 
@@ -254,7 +273,7 @@ footer a{color:var(--muted)}
       <div class="wm"><img src="assets/logo_white.png" alt="IotaWorx"></div>
       <h1>Home automation <em>as a service.</em></h1>
       <p>Anyone can buy a smart home. Nobody wants to maintain it.<br>We install it and look after it for you.</p>
-      <div class="hint"><i></i>Scroll to step inside</div>
+      <div class="hint"><button class="go" id="goIn" type="button">Step inside<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h11M8.5 1.5L12 5 8.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><i></i>or just scroll</span></div>
     </div>
 
     <div id="ar"></div>
@@ -267,7 +286,7 @@ footer a{color:var(--muted)}
 
     <div class="toast" data-w="11.05,11.25,11.68,11.85" aria-hidden="true">
       <div class="ic"><svg viewBox="60 50 560 620"><path d="M222 618.5H101.5V245L340 94L579.5 245V618.5H340V395" fill="none" stroke="#fff" stroke-width="67" stroke-linecap="round" stroke-linejoin="round"/><circle cx="340" cy="318" r="64" fill="#fff"/></svg></div>
-      <div><div class="hd"><span>IotaWorx</span><span>now</span></div><b>Leak in the kitchen</b><p>The sensor detected water. The dishwasher has been switched off.</p></div>
+      <div><div class="hd"><span>IotaWorx</span><span>now</span></div><b>Leak under the kitchen sink</b><p>The sensor detected water. The dishwasher has been switched off.</p></div>
     </div>
     <div class="toast red" data-w="12.4,12.55,12.88,13.05" aria-hidden="true">
       <div class="ic"><svg viewBox="60 50 560 620"><path d="M222 618.5H101.5V245L340 94L579.5 245V618.5H340V395" fill="none" stroke="#fff" stroke-width="67" stroke-linecap="round" stroke-linejoin="round"/><circle cx="340" cy="318" r="64" fill="#fff"/></svg></div>
@@ -316,7 +335,7 @@ footer a{color:var(--muted)}
     </article>
     <article class="cap r" data-w="10.55,10.8,11.65,11.85">
       <div class="k">07 · Leak</div>
-      <h2>Water on the floor? <em>You know instantly.</em></h2>
+      <h2>A leak under the sink? <em>You know instantly.</em></h2>
       <p>The leak sensor raises the alarm, your phone gets a notification and the smart socket cuts power to the dishwasher.</p>
       <div class="dev"><span><img src="products/leak.png" alt="">Leak sensor</span></div>
     </article>
@@ -493,11 +512,14 @@ footer a{color:var(--muted)}
   </div>
 </footer>
 
+<button id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M5 13V2M1.5 5.5L5 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Top</button>
+<div id="veil" aria-hidden="true"></div>
+
 <div hidden>
-  <img id="im-lr" src="photos/living-room.jpg" alt="">
-  <img id="im-rd" src="photos/radiator.jpg" alt="">
-  <img id="im-kt" src="photos/kitchen.jpg" alt="">
-  <img id="im-pcb" src="photos/pcb-purple.jpg" alt="">
+  <img id="im-lr" src="photos/living-room.jpg" alt="" fetchpriority="high">
+  <img id="im-rd" src="photos/radiator.jpg" alt="" fetchpriority="low">
+  <img id="im-kt" src="photos/kitchen.jpg" alt="" fetchpriority="low">
+  <img id="im-pcb" src="photos/pcb-purple.jpg" alt="" fetchpriority="low">
   <img id="pr-socket" src="products/socket.png" alt="">
   <img id="pr-switch" src="products/switch.png" alt="">
   <img id="pr-ir" src="products/ir.png" alt="">
@@ -536,7 +558,7 @@ const sOfU = (u) => { let i = PACE.length - 1; while (i > 0 && u < PACE[i][0]) i
 const uOfS = (s) => { let i = PS.length - 1; while (i > 0 && s < PS[i]) i--; return PACE[i][0] + (s - PS[i]) / PACE[i][1]; };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const journey = $('#journey'), stage = $('#stage'), cv = $('#cv'), ctx = cv.getContext('2d');
+const journey = $('#journey'), stage = $('#stage'), cv = $('#cv'), ctx = cv.getContext('2d', { alpha: false });
 const B = document.createElement('canvas'), bctx = B.getContext('2d');
 const D = document.createElement('canvas'), dctx = D.getContext('2d');
 const IM = { lr: $('#im-lr'), rd: $('#im-rd'), kt: $('#im-kt'), pcb: $('#im-pcb') };
@@ -549,6 +571,9 @@ const introCopy = $('#introCopy');
 function resize() {
   W = stage.clientWidth; H = stage.clientHeight; PORTRAIT = W < H * .9;
   DPR = Math.min(2, window.devicePixelRatio || 1);
+  // pixel budget: very large or very dense screens get a slightly lower canvas resolution instead of dropped frames
+  if (W * H * DPR * DPR > 3.6e6) DPR = Math.max(1, Math.sqrt(3.6e6 / (W * H)));
+  for (const F of FADERS) F.bot = 0;
   for (const c of [cv, B]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
   D.width = Math.max(2, Math.round(W / 2)); D.height = Math.max(2, Math.round(H / 2));
   for (const c of [ctx, bctx]) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; }
@@ -563,9 +588,9 @@ const K = {
   lr1: [[0, 2050, 1250, 4000], [1.8, 2050, 1280, 3500], [2.45, 2000, 1250, 3400], [3.15, 1200, 1050, 1900, 1050], [3.6, 1230, 1060, 2000, 1060],
         [4.3, 2150, 1100, 3900], [4.85, 2250, 1180, 3500], [5.45, 1110, 1515, 820], [6.0, 1100, 1500, 950], [6.6, 820, 1430, 1700],
         [7.2, 850, 1420, 1800], [7.65, 900, 1280, 1300], [8.25, 1880, 1150, 3000], [8.9, 2550, 830, 1500]],
-  lr2: [[12.9, 2300, 1150, 3000], [13.8, 2050, 1250, 4000, 2600], [14.6, 2000, 1300, 3800], [15.25, 1050, 1589, 1300], [16.25, 1050, 1589, 38]],
+  lr2: [[12.9, 2300, 1150, 3000], [13.8, 2050, 1250, 4000, 2600], [14.6, 2000, 1300, 3800], [15.25, 1031, 1603, 1300], [16.25, 1031, 1603.4, 38]],
   rd:  [[8.8, 1700, 700, 1300], [9.4, 1450, 950, 2700, 1600], [9.9, 1850, 480, 1100], [10.3, 1100, 650, 2500, 500], [10.8, 1000, 750, 2200, 600]],
-  kt:  [[10.35, 1500, 1050, 2400], [11.0, 1550, 1300, 820, 1440], [11.7, 1525, 1275, 980, 1440], [12.35, 1120, 700, 1900, 1120, 560], [13.0, 1300, 800, 2400, 1300, 640], [13.45, 1400, 900, 2600]],
+  kt:  [[10.35, 1500, 1050, 2400], [11.0, 1460, 1275, 940, 1352], [11.7, 1440, 1265, 1040, 1352], [12.35, 1120, 700, 1900, 1120, 560], [13.0, 1300, 800, 2400, 1300, 640], [13.45, 1400, 900, 2600]],
   pcb: [[16.1, 720, 2470, 640], [16.5, 790, 2410, 900], [17.1, 1050, 2075, 1000], [17.7, 1370, 1665, 1100], [18.25, 1720, 1480, 1300], [18.8, 1912, 1290, 1750], [19.8, 1912, 1300, 2050]]
 };
 // optional 5th/6th values = x/y used on portrait screens, where only a narrow slice of the photo fits
@@ -585,7 +610,8 @@ function camAt(keys, u) {
 }
 function view(cam, img) {
   const iw = img.naturalWidth || 4000, ih = img.naturalHeight || 2676;
-  let s = Math.min(W / cam.w, H / (cam.w * .5625));
+  // on portrait screens the focus box may overflow sideways, so the subject is not tiny on a phone
+  let s = Math.min(W / (cam.w * (PORTRAIT ? .65 : 1)), H / (cam.w * .5625));
   s = Math.max(s, W / iw, H / ih);
   const hw = W / (2 * s), hh = H / (2 * s);
   const x = clamp(cam.x, hw, iw - hw), y = clamp(cam.y, hh, ih - hh);
@@ -594,9 +620,44 @@ function view(cam, img) {
 const P = (v, x, y) => [x * v.s + v.ox, y * v.s + v.oy];
 
 /* ---------- drawing helpers ---------- */
-function drawImg(c, img, v) {
-  if (!img.naturalWidth) return;
-  c.drawImage(img, -v.ox / v.s, -v.oy / v.s, W / v.s, H / v.s, 0, 0, W, H);
+// photos are drawn from decoded ImageBitmaps (no decode hitch when a scene first appears); the <img> is the fallback
+const SRC = {};
+const SMALL = Math.min(screen.width, screen.height) <= 820;
+function bitmap(k) {
+  const img = IM[k];
+  return (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
+    if (!img.naturalWidth || !window.createImageBitmap) return;
+    const f = SMALL ? .75 : 1;   // phones get a lighter copy
+    const p = f < 1
+      ? createImageBitmap(img, { resizeWidth: Math.round(img.naturalWidth * f), resizeHeight: Math.round(img.naturalHeight * f), resizeQuality: 'high' })
+      : createImageBitmap(img);
+    return p.then(b => {
+      SRC[k] = { im: b, f: b.width / img.naturalWidth };
+      try { bctx.drawImage(b, 0, 0, 1, 1); } catch (e) {}   // upload it to the GPU now, not in the middle of a transition
+    });
+  }).catch(() => {});
+}
+function drawImg(c, k, v) {
+  const S = SRC[k], im = S ? S.im : IM[k], f = S ? S.f : 1;
+  if (!S && !im.naturalWidth) return;
+  c.drawImage(im, -v.ox / v.s * f, -v.oy / v.s * f, W / v.s * f, H / v.s * f, 0, 0, W, H);
+}
+// product cutouts with a wall shadow are rendered once into a sprite; a canvas shadow blur on every frame is slow
+const SPR = new Map();
+function sprite(img, o) {
+  const key = img.id + '|' + o.shadow + '|' + (o.flipY ? 1 : 0) + '|' + (o.rot || 0);
+  let sp = SPR.get(key);
+  if (!sp) {
+    const w = Math.min(img.naturalWidth, 420), h = Math.round(w * img.naturalHeight / img.naturalWidth), m = Math.ceil(w * .4);
+    const cn = document.createElement('canvas'); cn.width = w + 2 * m; cn.height = h + 2 * m;
+    const x = cn.getContext('2d'), d = o.flipY ? 0 : w * .045, a = o.rot || 0;
+    x.imageSmoothingQuality = 'high';
+    x.shadowColor = `rgba(0,0,0,${o.shadow})`; x.shadowBlur = w * .16;
+    x.shadowOffsetX = d * Math.sin(a); x.shadowOffsetY = d * Math.cos(a);   // the shadow falls down on screen, also for a rotated device
+    x.drawImage(img, m, m, w, h);
+    sp = { cn, mx: m / w, my: m / h }; SPR.set(key, sp);
+  }
+  return sp;
 }
 function prod(c, v, img, x, y, w, o = {}) {
   if (!img || !img.naturalWidth) return;
@@ -618,11 +679,9 @@ function prod(c, v, img, x, y, w, o = {}) {
   let dy = o.anchor === 'bottom' ? -Hd : o.anchor === 'top' ? 0 : -Hd / 2;
   if (o.flipY) { c.scale(1, -1); dy = o.anchor === 'top' ? -Hd : o.anchor === 'bottom' ? 0 : -Hd / 2; }
   if (o.shadow) {
-    c.shadowColor = `rgba(0,0,0,${o.shadow})`;
-    c.shadowBlur = Math.max(2, Wd * .16) * DPR;
-    c.shadowOffsetY = (o.flipY ? 0 : Math.max(1, Wd * .045)) * DPR;
-  }
-  c.drawImage(img, -Wd / 2, dy, Wd, Hd);
+    const sp = sprite(img, o);
+    c.drawImage(sp.cn, -Wd / 2 - sp.mx * Wd, dy - sp.my * Hd, Wd * (1 + 2 * sp.mx), Hd * (1 + 2 * sp.my));
+  } else c.drawImage(img, -Wd / 2, dy, Wd, Hd);
   c.restore();
 }
 function glow(c, v, x, y, rx, ry, col, a, op = 'screen') {
@@ -661,17 +720,32 @@ function drawIcon(c, x, y, size, alpha) {
 /* light map: a multiply layer painted at half resolution (night tint + holes where lamps shine) */
 const NIGHT = [30, 34, 80], WARM = [255, 236, 214];
 const nightCol = (n) => mix(WARM, NIGHT, n);
+// soft-edged window glow, blurred once into a small sprite and stretched every frame
+const WSP = new Map();
+function winSprite(w) {
+  const key = w.col + '|' + w.a + '|' + (w.h / w.w).toFixed(2);
+  let sp = WSP.get(key);
+  if (!sp) {
+    const sw = 96, sh = Math.round(96 * w.h / w.w), b = Math.min(sw, sh) * .1, mg = Math.ceil(b * 1.5);
+    const cn = document.createElement('canvas'); cn.width = sw + 2 * mg; cn.height = sh + 2 * mg;
+    const x = cn.getContext('2d');
+    x.shadowColor = `rgba(${w.col},${w.a})`; x.shadowBlur = b; x.shadowOffsetX = 4000;
+    x.fillRect(mg + b / 2 - 4000, mg + b / 2, sw - b, sh - b);
+    sp = { cn, mx: mg / sw, my: mg / sh }; WSP.set(key, sp);
+  }
+  return sp;
+}
 function buildDark(v, base, lights, wins) {
   const k = D.width / W, d = dctx;
   d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = 'source-over'; d.globalAlpha = 1;
   d.fillStyle = `rgb(${rgbs(base)})`; d.fillRect(0, 0, D.width, D.height);
   for (const w of wins) {
     const X = (w.x * v.s + v.ox) * k, Y = (w.y * v.s + v.oy) * k, Wd = w.w * v.s * k, Hd = w.h * v.s * k;
-    const b = Math.max(3, Math.min(Wd, Hd) * .1);
-    d.save(); d.globalCompositeOperation = 'multiply';
-    d.shadowColor = `rgba(${w.col},${w.a})`; d.shadowBlur = b; d.shadowOffsetX = 30000;
-    d.fillStyle = '#000'; d.fillRect(X - 30000 + b / 2, Y + b / 2, Math.max(1, Wd - b), Math.max(1, Hd - b));
-    d.restore();
+    if (X > D.width || Y > D.height || X + Wd < 0 || Y + Hd < 0) continue;
+    const sp = winSprite(w);
+    d.globalCompositeOperation = 'multiply';
+    d.drawImage(sp.cn, X - sp.mx * Wd, Y - sp.my * Hd, Wd * (1 + 2 * sp.mx), Hd * (1 + 2 * sp.my));
+    d.globalCompositeOperation = 'source-over';
   }
   for (const L of lights) {
     if (L.a <= .002) continue;
@@ -691,33 +765,55 @@ function applyDark(c) { c.save(); c.globalCompositeOperation = 'multiply'; c.dra
 const LR_LED = [{ x: 912, y: 900, rx: 95, ry: 360 }, { x: 1220, y: 1182, rx: 34, ry: 520 }, { x: 441, y: 850, rx: 100, ry: 400 }];
 const LR_BULBS = [[1484, 426], [2472, 426], [3400, 430]];
 const LR_SPOTS = [[2824, 420], [3211, 77], [1234, 540], [1370, 724]];
+// IotaWorx Core: a box standing on the cabinet top, in the perspective of the photo.
+// The front faces the camera; the top and the right side run back towards the photo's vanishing point (1854, 1307).
+const CORE = (() => {
+  const x0 = 1000, x1 = 1062.7, yt = 1594.4, yb = 1612.3, VX = 1854, VY = 1307, k = .974;
+  const back = (x, y) => [VX + (x - VX) * k, VY + (y - VY) * k];
+  return { x0, x1, yt, yb, btl: back(x0, yt), btr: back(x1, yt), bbr: back(x1, yb), cx: (x0 + x1) / 2, cy: (yt + yb) / 2, led: [x1 - 7, (yt + yb) / 2] };
+})();
 function drawCore(c, v) {
-  const s = v.s, cx = 1050 * s + v.ox, by = 1598 * s + v.oy, w = 60 * s, h = 17 * s, d = 5 * s;
-  if (cx + w < 0 || cx - w > W || by + h < 0 || by - h - d > H) return;
+  const s = v.s, q = (p) => [p[0] * s + v.ox, p[1] * s + v.oy];
+  const [L, T] = q([CORE.x0, CORE.yt]), [R, Bm] = q([CORE.x1, CORE.yb]), w = R - L, h = Bm - T;
+  if (R + w < 0 || L - w > W || Bm + h < 0 || T - h > H) return;
+  const BTL = q(CORE.btl), BTR = q(CORE.btr), BBR = q(CORE.bbr);
+  const poly = (...pts) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
   c.save();
-  c.fillStyle = 'rgba(0,0,0,.5)';
-  c.beginPath(); c.ellipse(cx, by - .6 * s, w * .56, 2.4 * s, 0, 0, Math.PI * 2); c.fill();
-  c.beginPath();
-  c.moveTo(cx - w / 2, by - h); c.lineTo(cx + w / 2, by - h); c.lineTo(cx + w / 2 - 1.2 * s, by - h - d); c.lineTo(cx - w / 2 + 1.2 * s, by - h - d); c.closePath();
-  const gt = c.createLinearGradient(0, by - h - d, 0, by - h); gt.addColorStop(0, '#2a2832'); gt.addColorStop(1, '#4a4654');
+  // contact shadow on the cabinet top: wide and soft, then tight and dark right under the box
+  for (const [rx, ry, a, ox] of [[w * .78, 6.5 * s, .42, 5 * s], [w * .6, 2.6 * s, .6, 3 * s]]) {
+    c.save(); c.translate((L + R) / 2 + ox, Bm - 1.6 * s); c.scale(1, ry / rx);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
+    g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .5})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(-rx, -rx, rx * 2, rx * 2); c.restore();
+  }
+  // one closed silhouette first, so the three faces always meet without gaps; the round stroke softens the corners
+  poly([L, Bm], [R, Bm], BBR, BTR, BTL, [L, T]);
+  c.fillStyle = '#16141b'; c.strokeStyle = '#16141b'; c.lineJoin = 'round'; c.lineWidth = 1.3 * s; c.fill(); c.stroke();
+  // right side (in shade)
+  poly([R, T], BTR, BBR, [R, Bm]);
+  const gr = c.createLinearGradient(R, 0, BBR[0], 0); gr.addColorStop(0, '#0f0e13'); gr.addColorStop(1, '#08070a');
+  c.fillStyle = gr; c.fill();
+  // top (catches the ceiling light)
+  poly([L, T], [R, T], BTR, BTL);
+  const gt = c.createLinearGradient(0, BTL[1], 0, T); gt.addColorStop(0, '#34313d'); gt.addColorStop(1, '#514c5c');
   c.fillStyle = gt; c.fill();
-  rr(c, cx - w / 2, by - h, w, h, 2.4 * s);
-  const gf = c.createLinearGradient(0, by - h, 0, by); gf.addColorStop(0, '#2c2934'); gf.addColorStop(1, '#121016');
-  c.fillStyle = gf; c.fill();
-  c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = Math.max(.6, .35 * s);
-  c.beginPath(); c.moveTo(cx - w / 2 + 2.4 * s, by - h + .25 * s); c.lineTo(cx + w / 2 - 2.4 * s, by - h + .25 * s); c.stroke();
-  drawIcon(c, cx - w / 2 + 7.5 * s, by - h / 2, 8 * s, 1);
+  // front
+  const gf = c.createLinearGradient(0, T, 0, Bm); gf.addColorStop(0, '#2c2934'); gf.addColorStop(1, '#121016');
+  c.fillStyle = gf; c.fillRect(L, T, w, h);
+  c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = Math.max(.6, .35 * s); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(L, T); c.lineTo(R, T); c.lineTo(BTR[0], BTR[1]); c.stroke();
+  drawIcon(c, L + 7.5 * s, T + h / 2, 8 * s, 1);
   if (s > 2.2) {
     c.textBaseline = 'middle'; c.textAlign = 'left';
     c.fillStyle = 'rgba(236,230,252,.9)'; c.font = `700 ${3.3 * s}px Montserrat, system-ui, sans-serif`;
-    c.fillText('IotaWorx', cx - w / 2 + 13 * s, by - h / 2 - 1.1 * s);
+    c.fillText('IotaWorx', L + 13 * s, T + h / 2 - 1.1 * s);
     c.fillStyle = 'rgba(203,194,230,.6)'; c.font = `600 ${1.9 * s}px Inter, system-ui, sans-serif`;
-    c.fillText('C O R E', cx - w / 2 + 13.2 * s, by - h / 2 + 2.6 * s);
+    c.fillText('C O R E', L + 13.2 * s, T + h / 2 + 2.6 * s);
   }
   c.restore();
 }
 function coreLed(c, v, t, a) {
-  const [X, Y] = P(v, 1074, 1589.5), br = .65 + .35 * Math.sin(t * 2.2);
+  const [X, Y] = P(v, CORE.led[0], CORE.led[1]), br = .65 + .35 * Math.sin(t * 2.2);
   if (X < -50 || X > W + 50 || Y < -50 || Y > H + 50) return;
   c.save(); c.fillStyle = `rgba(236,170,255,${a})`;
   c.beginPath(); c.arc(X, Y, Math.max(.8, .9 * v.s), 0, Math.PI * 2); c.fill(); c.restore();
@@ -739,7 +835,7 @@ function drawTV(c, v, a, t) {
   glow(c, v, 780, 1490, 640, 520, '110,96,255', .3 * a);
 }
 function irBeam(c, v, a, t) {
-  const A = P(v, 1118, 1584), Bp = P(v, 2640, 760);
+  const A = P(v, 1008, 1619), Bp = P(v, 2640, 760);
   c.save(); c.globalCompositeOperation = 'screen'; c.lineCap = 'round';
   c.strokeStyle = `rgba(203,1,255,${.32 * a})`; c.lineWidth = 8; c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(Bp[0], Bp[1]); c.stroke();
   c.strokeStyle = `rgba(245,215,255,${.95 * a})`; c.lineWidth = 2.2; c.setLineDash([3, 13]); c.lineDashOffset = -t * 110;
@@ -780,13 +876,14 @@ function pirCone(c, v, a, t) {
 function sceneLR(c, u, t) {
   const prot = u >= 12.9;
   const v = view(camAt(prot ? K.lr2 : K.lr1, u), IM.lr);
-  drawImg(c, IM.lr, v);
+  drawImg(c, 'lr', v);
   prod(c, v, PR.switch, 2530, 1290, 36, { shadow: .35 });
   prod(c, v, PR.socket, 1110, 1515, 40, { shadow: .3 });
   prod(c, v, PR.pir, 2960, 600, 34, { shadow: .3 });
   prod(c, v, PR.temp, 880, 1247, 44, { anchor: 'bottom', shadow: .35 });
+  // Core and the IR remote stand on the cabinet top: Core further back, the remote in front of it
   drawCore(c, v);
-  prod(c, v, PR.ir, 1113, 1598, 30, { anchor: 'bottom', shadow: .45 });
+  prod(c, v, PR.ir, 1008, 1637, 33, { anchor: 'bottom', ground: .7 });
 
   const led = prot ? .22 : ramp(u, 2.5, 3.1);
   const cine = prot ? 0 : win(u, 6.1, 6.6, 7.1, 7.5);
@@ -795,7 +892,7 @@ function sceneLR(c, u, t) {
   const tv = prot ? 0 : win(u, 6.2, 6.7, 7.05, 7.45);
   const lights = LR_LED.map(L => ({ x: L.x, y: L.y, rx: L.rx * 2.6, ry: L.ry * 1.45, a: .8 * led }));
   if (tv > .002) lights.push({ x: 800, y: 1480, rx: 560, ry: 440, a: .5 * tv });
-  if (prot) lights.push({ x: 1050, y: 1590, rx: 160, ry: 110, a: .35 });
+  if (prot) lights.push({ x: CORE.cx, y: CORE.cy, rx: 160, ry: 110, a: .35 });
   buildDark(v, nightCol(n), lights, [{ x: 1560, y: 790, w: 630, h: 925, col: '70,80,130', a: .9 }]);
   applyDark(c);
 
@@ -817,7 +914,7 @@ function sceneLR(c, u, t) {
 /* ---------- scene: radiator ---------- */
 function sceneRD(c, u, t) {
   const v = view(camAt(K.rd, u), IM.rd);
-  drawImg(c, IM.rd, v);
+  drawImg(c, 'rd', v);
   prod(c, v, PR.switch, 2621, 1226, 92, { shadow: .25 });
   prod(c, v, PR.door, 262, 640, 40, { shadow: .4 });
   prod(c, v, PR.trv, 1930, 388, 56, { rot: Math.PI / 2, shadow: .4 });
@@ -859,18 +956,25 @@ function sceneRD(c, u, t) {
 
 /* ---------- scene: kitchen ---------- */
 const KT_BULBS = [[733, 690], [1040, 708], [1322, 726]];
+// leak: sensor on the floor in front of the sink cabinet; the drop falls from the door's bottom edge (y0) to the floor (y1);
+// puddle centre (px, py); left of x = clip the chair is in front
+const LEAK = { x: 1352, y: 1349, dx: 1318, y0: 1273, y1: 1316, px: 1345, py: 1338, clip: 1270 };
 function sceneKT(c, u, t) {
   const v = view(camAt(K.kt, u), IM.kt);
-  drawImg(c, IM.kt, v);
-  // water spreads on the floor first, the sensor stands in it (label up)
-  const lk = ramp(u, 10.95, 11.5);
+  drawImg(c, 'kt', v);
+  // a leak under the sink: water drips from the bottom of the sink cabinet, a puddle spreads on the floor
+  // and reaches the sensor standing in front of the cabinet (label up)
+  const lk = ramp(u, 10.95, 11.5), drip = win(u, 10.8, 10.95, 11.8, 11.95), s = v.s;
   if (lk > .002) {
-    const X = 1440 * v.s + v.ox, Y = 1349 * v.s + v.oy, rx = (24 + 120 * lk) * v.s, k = .16;
-    c.save(); c.translate(X, Y); c.scale(1, k);
+    // the chair in the foreground hides the left part of the puddle
+    const [cl, ct] = P(v, LEAK.clip, 1290);
+    c.save(); c.beginPath(); c.rect(cl, ct, W - cl + 1, H - ct + 1); c.clip();
+    const X = LEAK.px * s + v.ox, Y = LEAK.py * s + v.oy, rx = (22 + 92 * lk) * s, k = .17;
+    c.translate(X, Y); c.scale(1, k);
     const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
     g.addColorStop(0, 'rgba(178,216,255,.7)'); g.addColorStop(.7, 'rgba(140,190,250,.42)'); g.addColorStop(1, 'rgba(140,190,250,0)');
     c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx, 0, Math.PI * 2); c.fill();
-    c.lineWidth = Math.max(1, 2.2 * v.s) / k * .35;
+    c.lineWidth = Math.max(1, 2.2 * s) / k * .35;
     for (let i = 0; i < 3; i++) {
       const f = (t * .45 + i / 3) % 1;
       c.strokeStyle = `rgba(235,248,255,${.6 * (1 - f) * lk})`;
@@ -878,14 +982,43 @@ function sceneKT(c, u, t) {
     }
     c.restore();
   }
-  prod(c, v, PR.leakf, 1440, 1349, 26, { anchor: 'bottom', ground: .55 });
+  if (drip > .002) {
+    const [dx, y0] = P(v, LEAK.dx, LEAK.y0), [, y1] = P(v, LEAK.dx, LEAK.y1);
+    c.save(); c.lineCap = 'round';
+    // wet streak on the plinth
+    const gs = c.createLinearGradient(0, y0, 0, y1);
+    gs.addColorStop(0, `rgba(200,230,255,${.65 * drip})`); gs.addColorStop(1, `rgba(200,230,255,${.2 * drip})`);
+    c.strokeStyle = gs; c.lineWidth = Math.max(1.2, 1.8 * s);
+    c.beginPath(); c.moveTo(dx, y0); c.lineTo(dx, y1); c.stroke();
+    for (let i = 0; i < 3; i++) {
+      const f = (t * .85 + i / 3) % 1;
+      if (f < .3) {
+        // a drop swells under the edge of the cabinet door…
+        c.fillStyle = `rgba(222,240,255,${.95 * drip})`;
+        c.beginPath(); c.arc(dx, y0 + 1.5 * s, Math.max(1, (1.2 + 2 * f / .3) * s), 0, Math.PI * 2); c.fill();
+      } else {
+        // …falls…
+        const gq = (f - .3) / .7, y = lerp(y0 + 2 * s, y1, gq * gq);
+        c.fillStyle = `rgba(222,240,255,${.95 * drip})`;
+        c.beginPath(); c.ellipse(dx, y, Math.max(1.2, 2.6 * s), Math.max(1.6, (3.2 + 3.6 * gq) * s), 0, 0, Math.PI * 2); c.fill();
+      }
+      // …and makes a ring where it lands
+      if (f < .45) {
+        const q = f / .45;
+        c.strokeStyle = `rgba(235,248,255,${.7 * (1 - q) * drip})`; c.lineWidth = Math.max(1, 1.1 * s);
+        c.beginPath(); c.ellipse(dx, y1 + 1.5 * s, (3 + 20 * q) * s, (3 + 20 * q) * s * .2, 0, 0, Math.PI * 2); c.stroke();
+      }
+    }
+    c.restore();
+  }
+  prod(c, v, PR.leakf, LEAK.x, LEAK.y, 26, { anchor: 'bottom', ground: .55 });
   prod(c, v, PR.smoke, 1198, 392, 46, { anchor: 'top', flipY: true, squash: .85, shadow: .2 });
   const full = ramp(u, 12.4, 12.55);
-  buildDark(v, nightCol(lerp(.36, .02, full)), [{ x: 1100, y: 800, rx: 900, ry: 600, a: .25 }, { x: 1440, y: 1330, rx: 260, ry: 150, a: .3 * lk }], []);
+  buildDark(v, nightCol(lerp(.36, .02, full)), [{ x: 1100, y: 800, rx: 900, ry: 600, a: .25 }, { x: LEAK.px, y: 1325, rx: 260, ry: 150, a: .3 * lk }], []);
   applyDark(c);
   for (const [x, y] of KT_BULBS) { glow(c, v, x, y, 40, 40, '255,222,170', .85); glow(c, v, x, y, 260, 260, '255,190,120', .16 + .12 * full); }
   const la = win(u, 10.95, 11.1, 11.7, 11.85);
-  if (la > .002) glow(c, v, 1440, 1336, 110, 60, '255,60,90', la * (.32 + .22 * Math.sin(t * 6)));
+  if (la > .002) glow(c, v, LEAK.x, LEAK.y - 13, 110, 60, '255,60,90', la * (.32 + .22 * Math.sin(t * 6)));
   const smk = win(u, 12.05, 12.4, 12.9, 13.25);
   if (smk > .002) {
     for (let i = 0; i < 18; i++) {
@@ -933,12 +1066,13 @@ function drawChip(c, v, a, t) {
     for (let i = 0; i < n; i++) c.fillRect(-span / 2 + (i + .5) * span / n - pw / 2, -S / 2 - pl + S * .012, pw, pl);
     c.restore();
   }
-  c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = S * .08 * DPR; c.shadowOffsetY = S * .03 * DPR;
+  // soft shadow from a few stacked translucent shapes (a real canvas blur this large costs frames)
+  c.fillStyle = 'rgba(0,0,0,.1)';
+  for (let i = 1; i <= 7; i++) { const e = i * S * .011; rr(c, cx - S / 2 - e, cy - S / 2 - e + S * .03, S + 2 * e, S + 2 * e, S * .035 + e); c.fill(); }
   rr(c, cx - S / 2, cy - S / 2, S, S, S * .035);
   const gb = c.createLinearGradient(cx - S / 2, cy - S / 2, cx + S / 2, cy + S / 2);
   gb.addColorStop(0, '#2b2634'); gb.addColorStop(.5, '#14121a'); gb.addColorStop(1, '#09080c');
   c.fillStyle = gb; c.fill();
-  c.shadowColor = 'transparent';
   c.lineWidth = Math.max(1, S * .004); c.strokeStyle = 'rgba(221,163,255,.38)'; c.stroke();
   rr(c, cx - S * .45, cy - S * .45, S * .9, S * .9, S * .02); c.strokeStyle = 'rgba(255,255,255,.06)'; c.stroke();
   c.fillStyle = 'rgba(255,255,255,.13)'; c.beginPath(); c.arc(cx - S * .38, cy - S * .38, S * .024, 0, Math.PI * 2); c.fill();
@@ -956,7 +1090,7 @@ function drawChip(c, v, a, t) {
 }
 function scenePCB(c, u, t) {
   const v = view(camAt(K.pcb, u), IM.pcb);
-  drawImg(c, IM.pcb, v);
+  drawImg(c, 'pcb', v);
   const chip = ramp(u, 18.4, 18.85);
   // photo is pre-coloured: purple traces on a dark green board; edges fall off to deep green
   buildDark(v, [34, 62, 48], [{ scr: true, X: W / 2, Y: H / 2, R: .62 * Math.max(W, H), a: 1 }], []);
@@ -1033,6 +1167,7 @@ function updateIntro(u) {
   haloC.style.opacity = (1 - ramp(u, .3, 1.1)).toFixed(3);
   const ic = 1 - ramp(u, .06, .45);
   introCopy.style.opacity = ic.toFixed(3);
+  goIn.style.pointerEvents = ic > .4 ? 'auto' : 'none';
   introCopy.style.transform = `translateY(${((1 - ic) * 40).toFixed(1)}px)`;
 }
 
@@ -1042,13 +1177,13 @@ const TAGS = [
   { sc: 'lr', x: 1110, y: 1515, sz: 40, w: [5.1, 5.3, 5.85, 6.0], b: 'Smart socket', s: 'measures consumption' },
   { sc: 'lr', x: 775, y: 1490, sz: 0, w: [6.4, 6.6, 7.1, 7.25], b: 'Movie scene', s: 'lights dimmed · LED purple', noring: true },
   { sc: 'lr', x: 880, y: 1236, sz: 44, w: [7.4, 7.6, 8.55, 8.75], b: 'Temperature sensor', s: 'above threshold → AC' },
-  { sc: 'lr', x: 1113, y: 1586, sz: 30, w: [7.85, 8.0, 8.55, 8.75], b: 'IR remote', s: 'sends the command' },
+  { sc: 'lr', x: 1008, y: 1626, sz: 33, w: [7.85, 8.0, 8.55, 8.75], b: 'IR remote', s: 'sends the command' },
   { sc: 'lr', x: 2650, y: 712, sz: 110, w: [8.2, 8.4, 8.75, 8.9], b: 'Air conditioner', s: 'on · cooling' },
   { sc: 'lr', x: 2960, y: 600, sz: 34, w: [13.55, 13.75, 14.45, 14.6], b: 'Motion sensor', s: 'security: armed' },
-  { sc: 'lr', x: 1050, y: 1590, sz: 60, w: [14.7, 14.9, 15.5, 15.7], b: 'IotaWorx Core', s: 'local controller' },
+  { sc: 'lr', x: 1034, y: 1601, sz: 64, w: [14.7, 14.9, 15.5, 15.7], b: 'IotaWorx Core', s: 'local controller' },
   { sc: 'rd', x: 1930, y: 388, sz: 98, w: [9.35, 9.55, 10.25, 10.4], b: 'Radiator valve', s: '21 °C on schedule' },
   { sc: 'rd', x: 262, y: 640, sz: 40, w: [9.7, 9.9, 10.3, 10.45], b: 'Window sensor', s: 'closed', alt: { u: 10.02, b: 'Window open', s: 'radiator stops', alert: true } },
-  { sc: 'kt', x: 1440, y: 1335, sz: 28, w: [10.95, 11.1, 11.7, 11.85], b: 'Leak sensor', s: 'alarm · water on the floor', alert: true },
+  { sc: 'kt', x: 1352, y: 1335, sz: 28, w: [10.95, 11.1, 11.7, 11.85], b: 'Leak sensor', s: 'alarm · water under the sink', alert: true, pref: 'l' },
   { sc: 'kt', x: 1198, y: 412, sz: 46, w: [12.3, 12.45, 12.9, 13.05], b: 'Smoke detector', s: 'alarm · smoke', alert: true }
 ];
 const arBox = $('#ar');
@@ -1065,7 +1200,7 @@ function updateTags(u, A) {
     const o = v ? A[T.sc] * win(u, ...T.w) : 0;
     let X = 0, Y = 0;
     if (o >= .01) { X = T.x * v.s + v.ox; Y = T.y * v.s + v.oy; }
-    if (o < .01 || X < -80 || X > W + 80 || Y < -80 || Y > H + 80) {
+    if (o < .01 || X < -12 || X > W + 12 || Y < -12 || Y > H + 12) {   // no label for a device that is off screen
       if (T.on) { T.el.style.opacity = '0'; T.on = false; }
       continue;
     }
@@ -1082,7 +1217,8 @@ function updateTags(u, A) {
     // put the label where it fits; on narrow screens slide it back inside the viewport
     if (!T.pw) T.pw = T.el.querySelector('.pill').offsetWidth;
     const dx = (r / 2 + 54) * .788 + 6, roomR = W - (W > 760 ? 150 : 12) - X - dx, roomL = X - dx - 12;
-    const hs = roomR >= T.pw ? 'r' : roomL >= T.pw ? 'l' : roomR >= roomL ? 'r' : 'l';
+    // 'pref: l' = the label goes left when it fits there (the caption of that chapter is on the right)
+    const hs = T.pref === 'l' && roomL >= T.pw ? 'l' : roomR >= T.pw ? 'r' : roomL >= T.pw ? 'l' : roomR >= roomL ? 'r' : 'l';
     const sx = hs === 'r' ? Math.min(0, roomR - T.pw) : Math.max(0, T.pw - roomL);
     // label above the point unless that would put it under the top bar or a notification
     const side = hs + (Y - .616 * (r / 2 + 54) - 20 > TOPLIM ? 'u' : 'd');
@@ -1097,6 +1233,16 @@ function updateTags(u, A) {
 /* ---------- captions, toasts, shield, rail ---------- */
 // every caption shows a small "keep scrolling" cue next to its chapter label
 for (const k of document.querySelectorAll('.cap .k')) k.insertAdjacentHTML('beforeend', '<span class="cue" aria-hidden="true">Scroll<i></i></span>');
+// …and a "Continue" button that plays the film to the next chapter (bottom right, next to the device chips)
+const ARROW = '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h11M8.5 1.5L12 5 8.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CAPS = [...document.querySelectorAll('.cap')];
+for (const cap of CAPS) {
+  const row = document.createElement('div'); row.className = 'cf';
+  const dev = cap.querySelector('.dev'); if (dev) row.appendChild(dev);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'go'; b.innerHTML = 'Continue' + ARROW;
+  b.addEventListener('click', () => goNext());
+  row.appendChild(b); cap.appendChild(row); cap._go = b;
+}
 const FADERS = [...document.querySelectorAll('.cap,.toast,.shield')].map(el => ({ el, w: el.dataset.w.split(',').map(Number), on: false, toast: el.classList.contains('toast') }));
 let TOPLIM = 70;
 function updateFaders(u) {
@@ -1107,17 +1253,70 @@ function updateFaders(u) {
     F.el.style.visibility = 'visible'; F.el.style.opacity = o.toFixed(3);
     F.el.style.transform = `translateY(${((1 - o) * 18).toFixed(1)}px)`;
     F.on = true;
-    if (F.toast && o > .05) TOPLIM = Math.max(TOPLIM, F.el.offsetTop + F.el.offsetHeight + 6);
+    if (F.toast && o > .05) { if (!F.bot) F.bot = F.el.offsetTop + F.el.offsetHeight + 6; TOPLIM = Math.max(TOPLIM, F.bot); }
   }
 }
 const CH = [['Evening', 1.8], ['Night light', 2.55], ['Lighting', 3.65], ['Socket', 4.85], ['Movie', 6.05], ['Climate', 7.25], ['Heating', 8.95], ['Leak', 10.55], ['Smoke', 11.85], ['Security', 13.2], ['Core', 14.6], ['Local', 16.4], ['Backup', 18.45]];
 const rail = $('#rail');
 const scrollForU = (u) => journey.offsetTop + (sOfU(u) / SU) * (journey.offsetHeight - H);
-CH.forEach(([name, u0]) => {
+// STOPS: where each chapter "rests" (caption fully shown, the effect playing). One per caption, same order as CH.
+const STOPS = [2.15, 3.3, 4.5, 5.6, 6.85, 8.45, 10.15, 11.45, 12.7, 14.1, 15.3, 17.4, 19.25];
+CH.forEach(([name], i) => {
   const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', name);
   b.innerHTML = `<span>${name}</span><i></i>`;
-  b.addEventListener('click', () => window.scrollTo({ top: scrollForU(u0 + .4), behavior: REDUCED ? 'auto' : 'smooth' }));
+  b.addEventListener('click', () => playTo(STOPS[i], clamp(Math.abs(STOPS[i] - uCur) * .45, .9, 2.6)));
   rail.appendChild(b);
+});
+
+/* ---------- autoplay: Continue buttons, chapter rail, arrow keys ---------- */
+// AUTO moves the page by itself. The wheel, a touch or a scroll key cancels it at once, so normal scrolling always works.
+let AUTO = null;
+function playTo(u1, sec, focus) {
+  if (REDUCED) { AUTO = null; window.scrollTo(0, scrollForU(u1)); return; }
+  AUTO = { t0: performance.now(), dur: sec * 1000, u0: uCur, u1, u: uCur, done: focus ? () => { const i = STOPS.indexOf(u1); if (i >= 0) CAPS[i]._go.focus({ preventScroll: true }); } : null };
+}
+function goNext() {
+  const u1 = STOPS.find(x => x > uCur + .2);
+  // slow enough to watch what happens on the way: at least 2.2 s, longer for a longer chapter
+  if (u1 != null) return playTo(u1, clamp((u1 - uCur) * 2.3, 2.2, 5.5), true);
+  const y1 = $('#how').getBoundingClientRect().top + window.scrollY;
+  if (REDUCED) window.scrollTo(0, y1);
+  else AUTO = { t0: performance.now(), dur: 2200, y0: window.scrollY, y1 };
+}
+function goPrev() {
+  let u1 = 0; for (const x of STOPS) if (x < uCur - .2) u1 = x;
+  playTo(u1, clamp((uCur - u1) * 1.2, 1.2, 3), true);
+}
+function stepAuto(now) {
+  const A = AUTO, p = clamp((now - A.t0) / A.dur), e = .5 - .5 * Math.cos(Math.PI * p);
+  if (A.u1 != null) { A.u = lerp(A.u0, A.u1, e); window.scrollTo(0, scrollForU(A.u)); }
+  else window.scrollTo(0, lerp(A.y0, A.y1, e));
+  if (p >= 1) { AUTO = null; if (A.done) A.done(); }
+}
+const stopAuto = () => { AUTO = null; };
+window.addEventListener('wheel', stopAuto, { passive: true });
+window.addEventListener('touchstart', (e) => { if (!e.target.closest('.go,.rail,#toTop')) stopAuto(); }, { passive: true });
+window.addEventListener('mousedown', (e) => { if (!e.target.closest('.go,.rail,#toTop')) stopAuto(); });
+window.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) return stopAuto();
+  const r = journey.getBoundingClientRect();
+  if (r.top > 1 || r.bottom < H * .6) return;          // the arrow keys step through the film only while it is on screen
+  if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+});
+const goIn = $('#goIn');
+goIn.addEventListener('click', () => goNext());
+
+/* ---------- back to top ---------- */
+const toTop = $('#toTop'), veil = $('#veil');
+toTop.addEventListener('click', () => {
+  // the film would race backwards for a second, so the jump happens behind a short fade
+  veil.classList.add('on');
+  setTimeout(() => {
+    AUTO = null; window.scrollTo(0, 0); sCur = -1;
+    requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove('on')));
+  }, REDUCED ? 0 : 320);
 });
 let railK = -2;
 function updateRail(u) {
@@ -1129,24 +1328,36 @@ function updateRail(u) {
 
 /* ---------- loop ---------- */
 const topBar = $('#top'), prog = $('#prog');
-let uCur = -1, last = performance.now();
+// The film follows the scroll position through a critically damped spring (in scroll units):
+// it starts and stops softly, so the steps of a mouse wheel blend into one continuous move.
+const OMEGA = 12;
+let uCur = 0, sCur = -1, sVel = 0, last = performance.now(), pastOn = null, boLast = '';
 function tick(now) {
   const dt = Math.min(.1, Math.max(0, now - last) / 1000); last = now;
+  const A0 = AUTO; if (A0) stepAuto(now);
   const r = journey.getBoundingClientRect(), total = Math.max(1, journey.offsetHeight - H);
-  const sT = clamp(-r.top / total) * SU, uT = uOfS(sT);
-  if (uCur < 0 || REDUCED) uCur = uT;
-  else { uCur += (uT - uCur) * (1 - Math.exp(-dt / .085)); if (Math.abs(uT - uCur) < 1e-4) uCur = uT; }
+  const sT = clamp(-r.top / total) * SU;
+  if (A0) { sCur = A0.u != null ? sOfU(A0.u) : sT; sVel = 0; }                       // autoplay drives the film exactly
+  else if (sCur < 0 || REDUCED || Math.abs(sT - sCur) > 5) { sCur = sT; sVel = 0; }  // first frame or a jump: no chase
+  else {
+    const x = sCur - sT, e = Math.exp(-OMEGA * dt), q = (sVel + OMEGA * x) * dt;
+    sVel = (sVel - OMEGA * q) * e; sCur = sT + (x + q) * e;
+    if (Math.abs(sCur - sT) < 4e-4 && Math.abs(sVel) < 2e-3) { sCur = sT; sVel = 0; }
+  }
+  uCur = uOfS(clamp(sCur, 0, SU));
   if (r.bottom > 0 && r.top < H) {
     const A = render(uCur, now / 1000);
     updateIntro(uCur); updateTags(uCur, A); updateFaders(uCur); updateRail(uCur);
   }
   const past = r.bottom < H * .6;
-  topBar.classList.toggle('solid', past);
-  topBar.style.setProperty('--bo', past ? 1 : ramp(uCur, 1.2, 1.7).toFixed(2));
+  if (past !== pastOn) { pastOn = past; topBar.classList.toggle('solid', past); toTop.classList.toggle('on', past); }
+  const bo = past ? '1' : ramp(uCur, 1.2, 1.7).toFixed(2);
+  if (bo !== boLast) { boLast = bo; topBar.style.setProperty('--bo', bo); }
   prog.style.transform = `scaleX(${(sT / SU).toFixed(4)})`;
 }
 function frame(now) { tick(now); requestAnimationFrame(frame); }
-window.IW_goto = (u) => { window.scrollTo(0, scrollForU(u)); uCur = u; tick(performance.now()); };
+window.IW_goto = (u) => { AUTO = null; window.scrollTo(0, scrollForU(u)); sCur = sOfU(u); sVel = 0; tick(performance.now()); sCur = sOfU(u); sVel = 0; };
+window.IW_next = goNext; window.IW_u = () => uCur;
 
 /* ---------- reveal on scroll ---------- */
 const io = new IntersectionObserver((es) => es.forEach(e => {
@@ -1159,11 +1370,13 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 resize();
 window.addEventListener('resize', resize);
 const loader = $('#loader');
+// the first photo and the fonts open the page; the other three photos are prepared one after another behind it
+const firstPhoto = bitmap('lr');
 Promise.race([
-  Promise.all([IM.lr.decode ? IM.lr.decode() : Promise.resolve(), document.fonts ? document.fonts.ready : null]).catch(() => {}),
+  Promise.all([firstPhoto, document.fonts ? document.fonts.ready : null]).catch(() => {}),
   new Promise(r => setTimeout(r, 5000))
 ]).then(() => loader.classList.add('done'));
-for (const k of ['rd', 'kt', 'pcb']) if (IM[k].decode) IM[k].decode().catch(() => {});
+firstPhoto.then(() => bitmap('rd')).then(() => bitmap('kt')).then(() => bitmap('pcb'));
 requestAnimationFrame(frame);
 })();
 </script>
