@@ -128,6 +128,22 @@ img{display:block}
 .toast .hd{display:flex;justify-content:space-between;gap:10px;font:600 10.5px/1 var(--bf);color:#7a6f92;letter-spacing:.05em;text-transform:uppercase}
 .toast b{display:block;font:700 15px/1.25 var(--hf);margin-top:5px}
 .toast p{font:400 13px/1.4 var(--bf);color:#3d3355;margin-top:3px}
+.panel{position:absolute;left:clamp(16px,5vw,72px);top:84px;max-width:calc(100vw - 24px);padding:12px 14px 12px;border-radius:18px;background:rgba(18,7,43,.9);border:1px solid rgba(221,163,255,.28);box-shadow:0 20px 50px -24px rgba(0,0,0,.85);opacity:0;visibility:hidden;z-index:4}
+.panel .ph{display:flex;align-items:center;gap:9px;font:600 10.5px/1 var(--bf);letter-spacing:.14em;text-transform:uppercase;color:#ecdcff}
+.panel .ph i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(91,227,161,.7);animation:tipp 1.6s infinite}
+.panel .pb{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.panel button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(221,163,255,.22);font:600 12px/1 var(--bf);color:var(--muted);transition:background .25s,border-color .25s,color .25s;-webkit-tap-highlight-color:transparent}
+.panel button::before{content:'';width:7px;height:7px;border-radius:50%;background:rgba(203,194,230,.4);transition:all .25s}
+.panel button.on{background:rgba(203,1,255,.22);border-color:rgba(221,163,255,.7);color:#fff}
+.panel button.on::before{background:var(--acc);box-shadow:0 0 9px var(--acc)}
+.panel button:hover{border-color:rgba(221,163,255,.7)}
+.panel button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.panel button.gn{background:var(--grad);border-color:transparent;color:#fff}
+.panel button.gn::before{display:none}
+.panel .pt{margin-top:9px;font:500 11.5px/1.3 var(--bf);color:var(--muted)}
+.panel .pt.used{display:none}
+@media (max-width:760px){.panel{left:12px;top:70px;padding:9px 10px}.panel .ph,.panel .pt{display:none}.panel .pb{margin-top:0;gap:5px}.panel button{padding:7px 9px;font-size:11px}}
+@keyframes tipp{70%{box-shadow:0 0 0 9px rgba(91,227,161,0)}100%{box-shadow:0 0 0 0 rgba(91,227,161,0)}}
 .shield{position:absolute;left:clamp(16px,5vw,72px);top:max(96px,14vh);width:min(620px,calc(100vw - 32px));opacity:0;visibility:hidden}
 .shield .st{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(91,227,161,.12);border:1px solid rgba(91,227,161,.45);font:600 12px/1 var(--bf);letter-spacing:.12em;text-transform:uppercase;color:#a8f5cf}
 .shield .st svg{width:16px;height:16px}
@@ -278,10 +294,10 @@ footer a{color:var(--muted)}
 
     <div id="ar"></div>
 
-    <div class="shield" data-w="13.5,13.75,14.4,14.6" aria-hidden="true">
+    <div class="shield" data-w="13.36,13.48,13.68,13.78" aria-hidden="true">
       <div class="st"><svg viewBox="0 0 16 16"><path d="M8 1.5l5.5 2v4.2c0 3.3-2.3 5.6-5.5 6.8-3.2-1.2-5.5-3.5-5.5-6.8V3.5z" fill="none" stroke="#a8f5cf" stroke-width="1.4"/><path d="M5.4 8.1l1.8 1.8 3.4-3.6" fill="none" stroke="#a8f5cf" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Security · armed</div>
       <h2>Your home is protected.</h2>
-      <div class="chips"><span>Motion · quiet</span><span>Windows · closed</span><span>Leak · none</span><span>Smoke · none</span></div>
+      <div class="chips"><span>Front door · closed</span><span>Windows · closed</span><span>Motion · quiet</span><span>Leak · none</span><span>Smoke · none</span></div>
     </div>
 
     <div class="toast" data-w="11.05,11.25,11.68,11.85" aria-hidden="true">
@@ -293,15 +309,28 @@ footer a{color:var(--muted)}
       <div><div class="hd"><span>IotaWorx · alarm</span><span>now</span></div><b>Smoke in the kitchen!</b><p>All lights are on. The alarm went to two phones.</p></div>
     </div>
 
+    <div class="toast red" data-w="14.0,14.1,14.4,14.55" aria-hidden="true">
+      <div class="ic"><svg viewBox="60 50 560 620"><path d="M222 618.5H101.5V245L340 94L579.5 245V618.5H340V395" fill="none" stroke="#fff" stroke-width="67" stroke-linecap="round" stroke-linejoin="round"/><circle cx="340" cy="318" r="64" fill="#fff"/></svg></div>
+      <div><div class="hd"><span>IotaWorx · alarm</span><span>now</span></div><b>Window opened — living room</b><p>All lights are on. The alert went to two phones.</p></div>
+    </div>
+    <div class="panel" id="panel" data-w="2.35,2.6,8.6,8.8">
+      <div class="ph"><i></i>Your home · live</div>
+      <div class="pb">
+        <button type="button" data-k="main">Lights</button><button type="button" data-k="cur">Curtains</button><button type="button" data-k="tv">TV</button><button type="button" data-k="ac">AC</button>
+        <button type="button" class="gn" id="goodNight">Good night</button>
+      </div>
+      <div class="pt" id="tip">Try it: press a button or click a device in the room</div>
+    </div>
+
     <article class="cap" data-w="1.7,1.95,2.35,2.55">
       <div class="k">Evening · living room</div>
       <h2>You walk in. <em>The home knows you.</em></h2>
-      <p>We install the system in your existing home, without renovation. Scroll through one ordinary evening.</p>
+      <p>The curtains open as you come in. We install the system in your existing home, without renovation. Scroll through one ordinary evening.</p>
     </article>
     <article class="cap" data-w="2.55,2.8,3.45,3.65">
       <div class="k">01 · Night light</div>
       <h2>Soft light at sunset.</h2>
-      <p>The “Evening” scene turns on the LED lighting by itself — at sunset, not at a fixed time.</p>
+      <p>The “Evening” scene closes the curtains and turns on the LED lighting by itself — at sunset, not at a fixed time.</p>
     </article>
     <article class="cap" data-w="3.65,3.9,4.65,4.85">
       <div class="k">02 · Lighting</div>
@@ -345,24 +374,30 @@ footer a{color:var(--muted)}
       <p>The smoke detector alerts two phones and turns all lights to full, so everyone gets out fast.</p>
       <div class="dev"><span><img src="products/smoke.png" alt="">Smoke detector</span></div>
     </article>
-    <article class="cap" data-w="13.2,13.45,14.4,14.6">
+    <article class="cap" data-w="13.2,13.4,13.8,13.93">
       <div class="k">09 · Security</div>
-      <h2>Night. Everything is watched.</h2>
-      <p>Motion, window, leak and smoke sensors work around the clock. You sleep — the home keeps watch.</p>
-      <div class="dev"><span><img src="products/pir.png" alt="">Motion sensor</span></div>
+      <h2>Night. <em>Every door and window is watched.</em></h2>
+      <p>Sensors on the doors and windows and a motion sensor in the room arm themselves when you go to bed or leave. You sleep — the home keeps watch.</p>
+      <div class="dev"><span><img src="products/door.png" alt="">Door &amp; window sensor</span><span><img src="products/pir.png" alt="">Motion sensor</span></div>
+    </article>
+    <article class="cap" data-w="13.95,14.08,14.42,14.58">
+      <div class="k">10 · Alarm</div>
+      <h2>A window opens at night? <em>The home reacts.</em></h2>
+      <p>The sensor trips, every light comes on and the alert reaches your phone right away. Movement in an empty home does the same.</p>
+      <div class="dev"><span><img src="products/door.png" alt="">Door &amp; window sensor</span><span><img src="products/pir.png" alt="">Motion sensor</span></div>
     </article>
     <article class="cap" data-w="14.6,14.85,15.75,16.0">
-      <div class="k">10 · IotaWorx Core</div>
+      <div class="k">11 · IotaWorx Core</div>
       <h2>The brain of the home sits next to the TV.</h2>
       <p>Every device talks to one small controller in your home. Let's look inside.</p>
     </article>
     <article class="cap" data-w="16.4,16.65,18.1,18.35">
-      <div class="k">11 · Local</div>
+      <div class="k">12 · Local</div>
       <h2>No cloud. <em>No waiting.</em></h2>
       <p>Commands don't travel around the world to someone else's servers. Lights, climate and sensors keep working even when the internet is down.</p>
     </article>
     <article class="cap big" data-w="18.45,18.75,19.85,19.95">
-      <div class="k">12 · Local CPU &amp; Backup</div>
+      <div class="k">13 · Local CPU &amp; Backup</div>
       <h2>Every night — <em>an encrypted backup.</em></h2>
       <p>If the controller fails, we restore your home from the backup. Target: software restored remotely within 1 hour; a new controller by the next working day.</p>
     </article>
@@ -548,9 +583,11 @@ const rgbs = (c) => typeof c === 'string' ? c : `${c[0] | 0},${c[1] | 0},${c[2] 
 /* ---------- timeline: everything is a function of the story position u (0 … U) ---------- */
 const U = 19.8, UNIT = 90;
 // scroll pacing: [u from which it applies, scroll per unit of story]; 1 scroll unit = 90vh.
-// The room chapters get 1.5–3× more scroll (most while a device is in focus); security, Core and the board keep pace 1.
+// The room chapters and security get 1.5–3× more scroll (most while a device is in focus); Core keeps pace 1.
+// Inside the controller the ride along the traces is short (.45) until the chip "Local CPU" appears.
 const PACE = [[0, 1], [1.7, 1.5], [2.55, 1.8], [3.65, 1.7], [4.1, 3], [4.7, 1.7], [5.3, 3], [5.85, 1.7], [6.6, 3], [7.1, 1.7],
-              [7.6, 2.6], [8.35, 3], [8.75, 1.5], [9.5, 2.1], [10.35, 1.5], [11.05, 2.8], [11.75, 1.6], [12.4, 3], [12.95, 1]];
+              [7.6, 2.6], [8.35, 3], [8.75, 1.5], [9.5, 2.1], [10.35, 1.5], [11.05, 2.8], [11.75, 1.6], [12.4, 3], [12.95, 1],
+              [13.2, 2.3], [14.6, 1], [16.45, .45], [18.3, 1]];
 const PS = [0];
 for (let i = 1; i < PACE.length; i++) PS.push(PS[i - 1] + (PACE[i][0] - PACE[i - 1][0]) * PACE[i - 1][1]);
 const SU = PS[PS.length - 1] + (U - PACE[PACE.length - 1][0]) * PACE[PACE.length - 1][1];
@@ -579,7 +616,7 @@ function resize() {
   for (const c of [ctx, bctx]) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; }
   const s0 = Math.min(.36 * H, .6 * W) / 592;
   introCopy.style.top = Math.round(.33 * H + 296 * s0 + 18) + 'px';
-  for (const T of TAGS) T.pw = 0;
+  for (const T of TAGS) { T.pw = 0; T.rs = ''; }
 }
 
 /* ---------- camera ---------- */
@@ -588,9 +625,9 @@ const K = {
   lr1: [[0, 2050, 1250, 4000], [1.8, 2050, 1280, 3500], [2.45, 2000, 1250, 3400], [3.15, 1200, 1050, 1900, 1050], [3.6, 1230, 1060, 2000, 1060],
         [4.3, 2150, 1100, 3900], [4.85, 2250, 1180, 3500], [5.45, 1110, 1515, 820], [6.0, 1100, 1500, 950], [6.6, 820, 1430, 1700],
         [7.2, 850, 1420, 1800], [7.65, 900, 1280, 1300], [8.25, 1880, 1150, 3000], [8.9, 2550, 830, 1500]],
-  lr2: [[12.9, 2300, 1150, 3000], [13.8, 2050, 1250, 4000, 2600], [14.6, 2000, 1300, 3800], [15.25, 1031, 1603, 1300], [16.25, 1031, 1603.4, 38]],
+  lr2: [[12.9, 2300, 1150, 3000], [13.8, 2050, 1250, 4000, 2450], [14.6, 2000, 1300, 3800], [15.25, 1031, 1603, 1300], [16.25, 1031, 1603.4, 38]],
   rd:  [[8.8, 1700, 700, 1300], [9.4, 1450, 950, 2700, 1600], [9.9, 1850, 480, 1100], [10.3, 1100, 650, 2500, 500], [10.8, 1000, 750, 2200, 600]],
-  kt:  [[10.35, 1500, 1050, 2400], [11.0, 1460, 1275, 940, 1352], [11.7, 1440, 1265, 1040, 1352], [12.35, 1120, 700, 1900, 1120, 560], [13.0, 1300, 800, 2400, 1300, 640], [13.45, 1400, 900, 2600]],
+  kt:  [[10.35, 1500, 1050, 2400], [11.0, 1480, 1240, 760, 1431], [11.7, 1476, 1236, 820, 1431], [12.35, 1120, 700, 1900, 1120, 560], [13.0, 1300, 800, 2400, 1300, 640], [13.45, 1400, 900, 2600]],
   pcb: [[16.1, 720, 2470, 640], [16.5, 790, 2410, 900], [17.1, 1050, 2075, 1000], [17.7, 1370, 1665, 1100], [18.25, 1720, 1480, 1300], [18.8, 1912, 1290, 1750], [19.8, 1912, 1300, 2050]]
 };
 // optional 5th/6th values = x/y used on portrait screens, where only a narrow slice of the photo fits
@@ -859,24 +896,121 @@ function acFlow(c, v, a, t) {
   glow(c, v, 2652, 900, 300, 200, '140,205,255', .18 * a);
   glow(c, v, 2700, 712, 18, 18, '120,255,190', .9 * a);
 }
-function pirCone(c, v, a, t) {
+function pirCone(c, v, a, t, red = 0) {
   if (a <= .003) return;
   const A = P(v, 2960, 625), L = P(v, 2380, 1720), R = P(v, 3480, 1760);
+  const col = rgbs(mix([221, 163, 255], [255, 70, 95], red)), hi = rgbs(mix([236, 200, 255], [255, 150, 165], red));
   c.save(); c.globalCompositeOperation = 'screen';
   const g = c.createLinearGradient(A[0], A[1], A[0], L[1]);
-  g.addColorStop(0, `rgba(221,163,255,${.3 * a})`); g.addColorStop(1, 'rgba(221,163,255,0)');
+  g.addColorStop(0, `rgba(${col},${(.3 + .25 * red) * a})`); g.addColorStop(1, `rgba(${col},0)`);
   c.fillStyle = g; c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(L[0], L[1]); c.lineTo(R[0], R[1]); c.closePath(); c.fill();
   for (let i = 0; i < 3; i++) {
-    const f = (t * .35 + i / 3) % 1, rad = (L[1] - A[1]) * (.15 + .85 * f);
-    c.strokeStyle = `rgba(236,200,255,${.35 * a * (1 - f)})`; c.lineWidth = 1.5;
+    const f = (t * (.35 + .5 * red) + i / 3) % 1, rad = (L[1] - A[1]) * (.15 + .85 * f);
+    c.strokeStyle = `rgba(${hi},${(.35 + .3 * red) * a * (1 - f)})`; c.lineWidth = 1.5 + red;
     c.beginPath(); c.arc(A[0], A[1], rad, Math.PI * .36, Math.PI * .7); c.stroke();
   }
   c.restore();
 }
+
+/* ---------- "who controls what": a signal travelling from one device to another ---------- */
+// photo coordinates; the line arcs a little (bend × length, negative = upwards) and bright dots run from A to B
+function link(c, v, x0, y0, x1, y1, a, t, o = {}) {
+  if (a <= .004) return;
+  const A = P(v, x0, y0), Bp = P(v, x1, y1), len = Math.hypot(Bp[0] - A[0], Bp[1] - A[1]);
+  if (len < 6) return;
+  const col = o.col || '203,1,255', hi = o.hi || '245,215,255';
+  const Cx = (A[0] + Bp[0]) / 2, Cy = (A[1] + Bp[1]) / 2 + (o.bend == null ? -.1 : o.bend) * len;
+  c.save(); c.globalCompositeOperation = 'screen'; c.lineCap = 'round';
+  c.strokeStyle = `rgba(${col},${.3 * a})`; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(A[0], A[1]); c.quadraticCurveTo(Cx, Cy, Bp[0], Bp[1]); c.stroke();
+  c.strokeStyle = `rgba(${hi},${.9 * a})`; c.lineWidth = 2; c.setLineDash([3, 12]); c.lineDashOffset = -t * 95;
+  c.beginPath(); c.moveTo(A[0], A[1]); c.quadraticCurveTo(Cx, Cy, Bp[0], Bp[1]); c.stroke(); c.setLineDash([]);
+  c.restore();
+  const n = len > 500 ? 3 : 2;
+  for (let i = 0; i < n; i++) {
+    const f = (t * .6 + i / n + (o.ph || 0)) % 1, g = 1 - f;
+    glowS(c, g * g * A[0] + 2 * g * f * Cx + f * f * Bp[0], g * g * A[1] + 2 * g * f * Cy + f * f * Bp[1], 15, hi, .95 * a * Math.sin(Math.PI * f));
+  }
+  glowS(c, Bp[0], Bp[1], 20, col, .75 * a * (.6 + .4 * Math.sin(t * 5)));
+}
+
+/* ---------- things the visitor can switch by clicking a device ---------- */
+// bv(name, base): the value from the scroll position, unless the visitor has just toggled it.
+// A toggle holds until the story moves on by more than 0.3, then the film takes over again.
+const OV = {}, BASE = {}, PULSE = {};
+const VAL = {};
+const bv = (k, base) => { BASE[k] = base; const o = OV[k]; return VAL[k] = o && o.w > .002 ? lerp(base, o.val, o.w) : base; };
+// setOV: force a value (the "Good night" button)
+function setOV(k, val) {
+  const base = BASE[k] || 0, o = OV[k] || (OV[k] = { val: base, t: base, w: 0, on: false, u: 0 });
+  if (!o.on) o.val = lerp(base, o.val, o.w);
+  o.t = val; o.on = true; o.u = uCur;
+}
+function toggle(k) {
+  const base = BASE[k] || 0, o = OV[k] || (OV[k] = { val: base, t: base, w: 0, on: false, u: 0 });
+  if (!o.on) o.val = lerp(base, o.val, o.w);
+  o.t = (o.on ? o.t : o.val) > .5 ? 0 : 1; o.on = true; o.u = uCur;
+}
+function stepOV(dt) {
+  for (const k in OV) {
+    const o = OV[k];
+    if (o.on && Math.abs(uCur - o.u) > .3) o.on = false;
+    o.val += (o.t - o.val) * (1 - Math.exp(-dt / .22));
+    o.w += ((o.on ? 1 : 0) - o.w) * (1 - Math.exp(-dt / (o.on ? .06 : .4)));
+  }
+}
+// a short burst (the signal lines after a click): 0 → 1 → 0 over `dur` seconds
+const fire = (k) => { PULSE[k] = performance.now() / 1000; };
+const pul = (k, t, dur = 2.4) => { const p = PULSE[k]; if (p == null) return 0; const q = (t - p) / dur; return q < 0 || q >= 1 ? 0 : Math.min(1, q * 10) * (1 - ramp(q, .65, 1)); };
+
+/* ---------- curtains: the photo's own drape is pulled across the window ---------- */
+// window between the two drapes: x0…x1, from the rail (y0) down; below yb chairs stand in front of the window
+const CUR = { x0: 1575, x1: 2155, y0: 793, yb: 1440, sx: 1345, sw: 200 };
+function drawCurtains(c, v, p) {
+  if (p <= .003) return;
+  const S = SRC.lr, im = S ? S.im : IM.lr, f = S ? S.f : 1;
+  if (!S && !im.naturalWidth) return;
+  const { x0, x1, y0, yb, sx, sw } = CUR, ext = (x1 - x0) / 2 * ease(clamp(p)) + 2, hgt = yb - y0;
+  c.save(); c.translate(v.ox, v.oy); c.scale(v.s, v.s);     // from here on: photo coordinates
+  for (const side of [0, 1]) {
+    const a = side ? x1 - ext : x0, b = side ? x1 : x0 + ext, lead = side ? a : b;
+    c.save(); c.beginPath(); c.rect(a, y0, b - a, hgt);
+    if (side) { c.moveTo(2212, 812); c.arc(2170, 812, 42, 0, Math.PI * 2); }      // a globe of the lamp hangs in front here
+    c.clip('evenodd');
+    // tiles of the drape, mirrored every second time, anchored at the leading edge so the fabric travels with it
+    for (let i = 0; i * sw < ext + 1; i++) {
+      const d0 = side ? lead + i * sw : lead - (i + 1) * sw, flip = side ? i % 2 === 0 : i % 2 === 1;
+      c.save();
+      if (flip) { c.translate(2 * d0 + sw, 0); c.scale(-1, 1); }
+      c.drawImage(im, sx * f, y0 * f, sw * f, hgt * f, d0 - .5, y0, sw + 1, hgt);
+      c.restore();
+    }
+    // the hem: a darker fold at the leading edge
+    const gh = c.createLinearGradient(lead, 0, lead + (side ? 26 : -26), 0);
+    gh.addColorStop(0, 'rgba(0,0,0,.45)'); gh.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = gh; c.fillRect(a, y0, b - a, hgt);
+    c.restore();
+    // lower part: chairs and the sofa stand in front, so the sheer is only darkened there, not painted over
+    c.save(); c.beginPath();
+    c.moveTo(x0, yb); c.lineTo(x1, yb); c.lineTo(x1, 1600); c.lineTo(2110, 1600); c.lineTo(1790, 1640); c.lineTo(1790, 1700); c.lineTo(x0, 1700); c.closePath(); c.clip();
+    c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgb(84,86,90)'; c.fillRect(a, yb, b - a, 262);
+    c.restore();
+    // shadow that the drape throws on the sheer next to it
+    const gs = c.createLinearGradient(lead, 0, lead + (side ? -34 : 34), 0);
+    gs.addColorStop(0, 'rgba(0,0,0,.32)'); gs.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = gs; c.fillRect(side ? lead - 34 : lead, y0, 34, hgt);
+  }
+  c.restore();
+}
+
 function sceneLR(c, u, t) {
   const prot = u >= 12.9;
   const v = view(camAt(prot ? K.lr2 : K.lr1, u), IM.lr);
   drawImg(c, 'lr', v);
+  // night alarm (chapter "Alarm"): a window opens → every light on, siren, phones
+  const alarm = prot ? win(u, 13.92, 14.0, 14.38, 14.52) : 0;
+  const cur = bv('cur', prot ? 1 : 1 - ramp(u, 1.92, 2.3) + ramp(u, 2.6, 2.95));
+  drawCurtains(c, v, cur);
   prod(c, v, PR.switch, 2530, 1290, 36, { shadow: .35 });
   prod(c, v, PR.socket, 1110, 1515, 40, { shadow: .3 });
   prod(c, v, PR.pir, 2960, 600, 34, { shadow: .3 });
@@ -887,13 +1021,13 @@ function sceneLR(c, u, t) {
 
   const led = prot ? .22 : ramp(u, 2.5, 3.1);
   const cine = prot ? 0 : win(u, 6.1, 6.6, 7.1, 7.5);
-  const main = prot ? 0 : ramp(u, 3.75, 4.35) * (1 - .82 * cine);
-  const n = prot ? .86 : lerp(.64, .1, main);
-  const tv = prot ? 0 : win(u, 6.2, 6.7, 7.05, 7.45);
+  const main = bv('main', prot ? alarm : ramp(u, 3.75, 4.35)) * (1 - .82 * cine);
+  const n = lerp(prot ? .86 : .64, .1, main);
+  const tv = bv('tv', prot ? 0 : win(u, 6.2, 6.7, 7.05, 7.45));
   const lights = LR_LED.map(L => ({ x: L.x, y: L.y, rx: L.rx * 2.6, ry: L.ry * 1.45, a: .8 * led }));
   if (tv > .002) lights.push({ x: 800, y: 1480, rx: 560, ry: 440, a: .5 * tv });
   if (prot) lights.push({ x: CORE.cx, y: CORE.cy, rx: 160, ry: 110, a: .35 });
-  buildDark(v, nightCol(n), lights, [{ x: 1560, y: 790, w: 630, h: 925, col: '70,80,130', a: .9 }]);
+  buildDark(v, nightCol(n), lights, [{ x: 1560, y: 790, w: 630, h: 925, col: '70,80,130', a: .9 * (1 - cur) }]);
   applyDark(c);
 
   const lc = mix([255, 178, 104], [178, 86, 255], cine);
@@ -902,12 +1036,54 @@ function sceneLR(c, u, t) {
   glow(c, v, 2103, 700, 330, 260, '255,204,150', .22 * main);
   for (const [x, y] of LR_SPOTS) glow(c, v, x, y, 42, 42, '255,236,200', .75 * main);
   if (tv > .004) drawTV(c, v, tv, t);
-  const ir = prot ? 0 : win(u, 7.95, 8.1, 8.45, 8.65);
+  // the TV's standby light, until the smart socket cuts the power
+  const sb = prot ? 0 : (1 - ramp(u, 5.5, 5.62)) * (1 - clamp(tv * 20));
+  if (sb > .01) { glow(c, v, 880, 1609, 9, 9, '255,70,70', sb); glow(c, v, 880, 1609, 3, 3, '255,200,200', sb); }
+  const ac = bv('ac', prot ? 0 : ramp(u, 8.15, 8.45));
+  const ir = Math.max(prot ? 0 : win(u, 7.95, 8.1, 8.45, 8.65), pul('ir', t));
   if (ir > .004) irBeam(c, v, ir, t);
-  const ac = prot ? 0 : ramp(u, 8.15, 8.45);
   if (ac > .004) acFlow(c, v, ac, t);
   coreLed(c, v, t, prot ? 1 : .55);
-  if (prot) pirCone(c, v, win(u, 13.45, 13.8, 14.45, 14.7), t);
+
+  // ----- who controls what -----
+  const CX = CORE.cx, CY = CORE.yt - 1;
+  if (!prot) {
+    // sunset: Core closes the curtains and switches the LED strips on
+    const l1 = win(u, 2.58, 2.68, 3.0, 3.15);
+    if (l1 > .004) { link(c, v, CX, CY, 912, 1000, l1, t); link(c, v, CX, CY, 1220, 1250, l1, t, { ph: .3 }); link(c, v, CX, CY, 1865, 800, l1, t, { ph: .6, bend: -.2 }); }
+    const l0 = win(u, 1.9, 1.98, 2.25, 2.4);
+    if (l0 > .004) link(c, v, CX, CY, 1865, 800, l0, t, { bend: -.2 });
+    // the wall switch → the three ceiling lamps
+    const l2 = Math.max(win(u, 3.75, 3.9, 4.55, 4.75), pul('sw', t));
+    if (l2 > .004) LR_BULBS.forEach(([x, y], i) => link(c, v, 2530, 1278, x, y + 30, l2, t, { ph: i * .3, bend: i === 1 ? -.05 : -.12 }));
+    // the socket → the TV it feeds
+    const l3 = Math.max(win(u, 5.25, 5.4, 5.8, 5.95), pul('tv', t));
+    if (l3 > .004) link(c, v, 1110, 1515, 880, 1606, l3, t, { bend: .12 });
+    // movie scene: the remote starts the TV, Core dims the lights and colours the LED strips
+    const l4 = win(u, 6.15, 6.3, 6.75, 6.95);
+    if (l4 > .004) { link(c, v, 1008, 1619, 790, 1500, l4, t); link(c, v, CX, CY, 912, 1000, l4, t, { ph: .3 }); link(c, v, CX, CY, 1220, 1250, l4, t, { ph: .6 }); }
+    // climate: the temperature sensor reports to Core, Core tells the remote (the beam to the AC follows)
+    const l5 = Math.max(win(u, 7.7, 7.85, 8.2, 8.4), pul('temp', t));
+    if (l5 > .004) link(c, v, 880, 1236, CX, CY, l5, t, { bend: -.25 });
+  } else {
+    // armed: both sensors report to Core; in the alarm Core switches every lamp on
+    const ls = win(u, 13.74, 13.84, 14.4, 14.55), o = alarm > .5 ? { col: '255,50,80', hi: '255,205,210' } : {};
+    if (ls > .004) { link(c, v, 2140, 1180, CX, CY, ls, t, { ...o, bend: .08 }); link(c, v, 2960, 612, CX, CY, ls, t, { ...o, ph: .4, bend: .1 }); }
+    if (alarm > .004) LR_BULBS.forEach(([x, y], i) => link(c, v, CX, CY, x, y + 30, alarm, t, { ph: i * .3, bend: -.08 }));
+  }
+  // Core talks to every device (chapter "Core", or a click on Core)
+  const lcAll = Math.max(win(u, 14.62, 14.8, 15.15, 15.35), pul('core', t, 3.2));
+  if (lcAll > .004) [[2530, 1290], [1110, 1515], [2960, 612], [880, 1236], [912, 1000], [1865, 800], [2650, 730], [2472, 456]].forEach(([x, y], i) => link(c, v, CX, CY, x, y, lcAll, t, { ph: i * .13, bend: -.07 - .02 * (i % 3) }));
+
+  if (prot || PULSE.pir != null) pirCone(c, v, Math.max(prot ? win(u, 13.45, 13.8, 14.45, 14.7) : 0, pul('pir', t, 3)), t, alarm);
+  if (alarm > .002) {
+    // the window that was opened, and the siren: a red pulse around the frame
+    glow(c, v, 1865, 1250, 430, 560, '255,40,70', alarm * (.22 + .14 * Math.sin(t * 8)));
+    const k = alarm * (.5 + .5 * Math.max(0, Math.sin(t * 8)));
+    const g = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.max(W, H) * .78);
+    g.addColorStop(0, 'rgba(255,30,60,0)'); g.addColorStop(1, `rgba(255,30,60,${.5 * k})`);
+    c.save(); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+  }
   return v;
 }
 
@@ -918,8 +1094,10 @@ function sceneRD(c, u, t) {
   prod(c, v, PR.switch, 2621, 1226, 92, { shadow: .25 });
   prod(c, v, PR.door, 262, 640, 40, { shadow: .4 });
   prod(c, v, PR.trv, 1930, 388, 56, { rot: Math.PI / 2, shadow: .4 });
-  const heat = ramp(u, 9.35, 9.8) * (1 - ramp(u, 10.05, 10.35));
-  const draft = win(u, 10.02, 10.2, 10.6, 10.8);
+  // the window opens at 10.02 (or on a click on its sensor): the valve closes, the heat stops, cold air comes in
+  const wo = bv('wo', ramp(u, 10.02, 10.32));
+  const heat = bv('heat', ramp(u, 9.35, 9.8)) * (1 - wo);
+  const draft = wo * (1 - ramp(u, 10.6, 10.8));
   buildDark(v, nightCol(.3), [{ x: 1610, y: 1150, rx: 700, ry: 1000, a: .3 * heat }], [{ x: -60, y: -60, w: 750, h: 985, col: '70,80,130', a: .9 }]);
   applyDark(c);
   if (heat > .003) {
@@ -951,75 +1129,109 @@ function sceneRD(c, u, t) {
     }
     c.restore();
   }
+  // who controls what: the window sensor tells the valve to close
+  const lw = Math.max(win(u, 10.02, 10.1, 10.45, 10.6), pul('wo', t));
+  if (lw > .004) link(c, v, 262, 640, 1930, 388, lw, t, { col: '80,170,255', hi: '215,238,255', bend: -.12 });
+  const lh = pul('heat', t);
+  if (lh > .004) link(c, v, 1930, 388, 1615, 430, lh, t, { col: '255,140,60', hi: '255,225,200', bend: -.3 });
   return v;
 }
 
 /* ---------- scene: kitchen ---------- */
 const KT_BULBS = [[733, 690], [1040, 708], [1322, 726]];
-// leak: sensor on the floor in front of the sink cabinet; the drop falls from the door's bottom edge (y0) to the floor (y1);
-// puddle centre (px, py); left of x = clip the chair is in front
-const LEAK = { x: 1352, y: 1349, dx: 1318, y0: 1273, y1: 1316, px: 1345, py: 1338, clip: 1270 };
-function sceneKT(c, u, t) {
-  const v = view(camAt(K.kt, u), IM.kt);
-  drawImg(c, 'kt', v);
-  // a leak under the sink: water drips from the bottom of the sink cabinet, a puddle spreads on the floor
-  // and reaches the sensor standing in front of the cabinet (label up)
-  const lk = ramp(u, 10.95, 11.5), drip = win(u, 10.8, 10.95, 11.8, 11.95), s = v.s;
+// leak: the base cabinet next to the sink (door x0…x1, y0…y1) opens. Inside: the drain pipe drips,
+// a puddle spreads on the cabinet floor and reaches the leak sensor. (vx, vy) = vanishing point of the kitchen photo.
+const CAB = { x0: 1345, x1: 1517, y0: 1102, y1: 1272, vx: 1500, vy: 990, sx: 1468, sy: 1266 };
+function drawCabinet(c, v, open, lk, drip, t) {
+  if (open <= .003) return;
+  const { x0, x1, y0, y1, vx, vy } = CAB, s = v.s;
+  const pr = (x, y, k) => P(v, vx + (x - vx) * k, vy + (y - vy) * k);
+  const poly = (...pts) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
+  const F = [P(v, x0, y0), P(v, x1, y0), P(v, x1, y1), P(v, x0, y1)], kb = .88;
+  const Bk = [pr(x0, y0, kb), pr(x1, y0, kb), pr(x1, y1, kb), pr(x0, y1, kb)];
+  c.save();
+  // ----- the inside, seen through the door opening -----
+  c.save(); poly(...F); c.clip();
+  c.fillStyle = '#0b0908'; c.fillRect(F[0][0], F[0][1], F[1][0] - F[0][0], F[3][1] - F[0][1]);
+  poly(...Bk); let g = c.createLinearGradient(0, F[0][1], 0, Bk[2][1]); g.addColorStop(0, '#2a2623'); g.addColorStop(1, '#4a443d'); c.fillStyle = g; c.fill();
+  poly(F[0], Bk[0], Bk[3], F[3]); c.fillStyle = '#231f1c'; c.fill();
+  poly(F[1], Bk[1], Bk[2], F[2]); c.fillStyle = '#1a1715'; c.fill();
+  poly(F[3], F[2], Bk[2], Bk[3]); g = c.createLinearGradient(0, Bk[3][1], 0, F[3][1]); g.addColorStop(0, '#4f4841'); g.addColorStop(1, '#6a6259'); c.fillStyle = g; c.fill();
+  // drain pipe with a trap: down from the sink, a U-bend, then into the back wall
+  const pipe = () => {
+    const a = P(v, 1398, y0 - 8), b = P(v, 1398, 1194), q1 = P(v, 1398, 1215), m = P(v, 1418, 1215), q2 = P(v, 1438, 1215), d = P(v, 1438, 1196), e = P(v, 1438, 1184), q3 = P(v, 1438, 1174), h = P(v, 1452, 1174), w = P(v, 1492, 1174);
+    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.quadraticCurveTo(q1[0], q1[1], m[0], m[1]); c.quadraticCurveTo(q2[0], q2[1], d[0], d[1]);
+    c.lineTo(e[0], e[1]); c.quadraticCurveTo(q3[0], q3[1], h[0], h[1]); c.lineTo(w[0], w[1]);
+  };
+  c.lineCap = 'butt'; c.lineJoin = 'round';
+  pipe(); c.strokeStyle = '#4c4f55'; c.lineWidth = 14 * s; c.stroke();
+  pipe(); c.strokeStyle = '#9da2aa'; c.lineWidth = 10.5 * s; c.stroke();
+  pipe(); c.strokeStyle = 'rgba(232,236,242,.75)'; c.lineWidth = 3 * s; c.stroke();
+  for (const [nx, ny, nw, nh] of [[1398, 1160, 20, 11], [1438, 1190, 20, 9], [1486, 1174, 9, 20]]) {   // the nuts of the trap
+    const [X, Y] = P(v, nx, ny); c.fillStyle = '#6d7178'; c.fillRect(X - nw * s / 2, Y - nh * s / 2, nw * s, nh * s);
+    c.fillStyle = 'rgba(240,243,248,.55)'; c.fillRect(X - nw * s / 2 + 1.5 * s, Y - nh * s / 2, nw * s * .22, nh * s);
+  }
+  c.fillStyle = 'rgba(0,0,0,.55)'; g = c.createLinearGradient(0, F[0][1], 0, F[0][1] + 70 * s); g.addColorStop(0, 'rgba(0,0,0,.7)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g; c.fillRect(F[0][0], F[0][1], F[1][0] - F[0][0], 70 * s);
+  // puddle on the cabinet floor
   if (lk > .002) {
-    // the chair in the foreground hides the left part of the puddle
-    const [cl, ct] = P(v, LEAK.clip, 1290);
-    c.save(); c.beginPath(); c.rect(cl, ct, W - cl + 1, H - ct + 1); c.clip();
-    const X = LEAK.px * s + v.ox, Y = LEAK.py * s + v.oy, rx = (22 + 92 * lk) * s, k = .17;
-    c.translate(X, Y); c.scale(1, k);
-    const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
-    g.addColorStop(0, 'rgba(178,216,255,.7)'); g.addColorStop(.7, 'rgba(140,190,250,.42)'); g.addColorStop(1, 'rgba(140,190,250,0)');
+    const [X, Y] = P(v, 1426, 1257), rx = (9 + 46 * lk) * s, k = .2;
+    c.save(); c.translate(X, Y); c.scale(1, k);
+    g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
+    g.addColorStop(0, 'rgba(178,216,255,.78)'); g.addColorStop(.7, 'rgba(140,190,250,.5)'); g.addColorStop(1, 'rgba(140,190,250,0)');
     c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx, 0, Math.PI * 2); c.fill();
-    c.lineWidth = Math.max(1, 2.2 * s) / k * .35;
+    c.lineWidth = Math.max(1, 1.6 * s) / k * .35;
     for (let i = 0; i < 3; i++) {
-      const f = (t * .45 + i / 3) % 1;
+      const f = (t * .5 + i / 3) % 1;
       c.strokeStyle = `rgba(235,248,255,${.6 * (1 - f) * lk})`;
       c.beginPath(); c.arc(0, 0, rx * (.15 + .8 * f), 0, Math.PI * 2); c.stroke();
     }
     c.restore();
   }
+  // drops from the joint of the trap
   if (drip > .002) {
-    const [dx, y0] = P(v, LEAK.dx, LEAK.y0), [, y1] = P(v, LEAK.dx, LEAK.y1);
-    c.save(); c.lineCap = 'round';
-    // wet streak on the plinth
-    const gs = c.createLinearGradient(0, y0, 0, y1);
-    gs.addColorStop(0, `rgba(200,230,255,${.65 * drip})`); gs.addColorStop(1, `rgba(200,230,255,${.2 * drip})`);
-    c.strokeStyle = gs; c.lineWidth = Math.max(1.2, 1.8 * s);
-    c.beginPath(); c.moveTo(dx, y0); c.lineTo(dx, y1); c.stroke();
+    const [dx, d0] = P(v, 1418, 1222), [, d1] = P(v, 1418, 1255);
     for (let i = 0; i < 3; i++) {
-      const f = (t * .85 + i / 3) % 1;
-      if (f < .3) {
-        // a drop swells under the edge of the cabinet door…
-        c.fillStyle = `rgba(222,240,255,${.95 * drip})`;
-        c.beginPath(); c.arc(dx, y0 + 1.5 * s, Math.max(1, (1.2 + 2 * f / .3) * s), 0, Math.PI * 2); c.fill();
-      } else {
-        // …falls…
-        const gq = (f - .3) / .7, y = lerp(y0 + 2 * s, y1, gq * gq);
-        c.fillStyle = `rgba(222,240,255,${.95 * drip})`;
-        c.beginPath(); c.ellipse(dx, y, Math.max(1.2, 2.6 * s), Math.max(1.6, (3.2 + 3.6 * gq) * s), 0, 0, Math.PI * 2); c.fill();
-      }
-      // …and makes a ring where it lands
-      if (f < .45) {
-        const q = f / .45;
-        c.strokeStyle = `rgba(235,248,255,${.7 * (1 - q) * drip})`; c.lineWidth = Math.max(1, 1.1 * s);
-        c.beginPath(); c.ellipse(dx, y1 + 1.5 * s, (3 + 20 * q) * s, (3 + 20 * q) * s * .2, 0, 0, Math.PI * 2); c.stroke();
-      }
+      const f = (t * .9 + i / 3) % 1;
+      c.fillStyle = `rgba(222,240,255,${.95 * drip})`;
+      if (f < .3) { c.beginPath(); c.arc(dx, d0, Math.max(1, (1 + 1.8 * f / .3) * s), 0, Math.PI * 2); c.fill(); }
+      else { const gq = (f - .3) / .7, y = lerp(d0, d1, gq * gq); c.beginPath(); c.ellipse(dx, y, Math.max(1.1, 2.1 * s), Math.max(1.5, (2.6 + 2.6 * gq) * s), 0, 0, Math.PI * 2); c.fill(); }
     }
-    c.restore();
   }
-  prod(c, v, PR.leakf, LEAK.x, LEAK.y, 26, { anchor: 'bottom', ground: .55 });
+  prod(c, v, PR.leakf, CAB.sx, CAB.sy, 24, { anchor: 'bottom', ground: .6 });
+  c.restore();
+  // ----- the door: hinged on the right, swings towards the camera -----
+  const th = open * 1.85, cs = Math.cos(th), sn = Math.sin(th), k = 1 / (1 - .135 * sn), xw = x1 - (x1 - x0) * cs;
+  const T1 = pr(xw, y0, k), B1 = pr(xw, y1, k);
+  poly(F[1], T1, B1, F[2]);
+  if (cs > 0) { g = c.createLinearGradient(T1[0], 0, F[1][0], 0); g.addColorStop(0, '#3b2620'); g.addColorStop(1, '#23140f'); }     // wood outside
+  else { g = c.createLinearGradient(F[1][0], 0, T1[0], 0); g.addColorStop(0, '#6c655d'); g.addColorStop(1, '#9a9288'); }             // pale inside
+  c.fillStyle = g; c.fill();
+  c.strokeStyle = cs > 0 ? '#170d0a' : '#3c3732'; c.lineWidth = Math.max(1.5, 2.6 * s); c.lineJoin = 'round'; c.stroke();
+  c.restore();
+}
+function sceneKT(c, u, t) {
+  const v = view(camAt(K.kt, u), IM.kt);
+  drawImg(c, 'kt', v);
+  const s = v.s;
+  const open = bv('cab', ramp(u, 10.85, 11.1) * (1 - ramp(u, 11.95, 12.2)));
+  const lk = win(u, 11.0, 11.45, 11.95, 12.15), drip = win(u, 10.95, 11.05, 11.85, 11.95);
+  drawCabinet(c, v, open, lk, drip, t);
   prod(c, v, PR.smoke, 1198, 392, 46, { anchor: 'top', flipY: true, squash: .85, shadow: .2 });
-  const full = ramp(u, 12.4, 12.55);
-  buildDark(v, nightCol(lerp(.36, .02, full)), [{ x: 1100, y: 800, rx: 900, ry: 600, a: .25 }, { x: LEAK.px, y: 1325, rx: 260, ry: 150, a: .3 * lk }], []);
+  // smoke: from the scroll position, or when the visitor clicks the detector
+  const smk = bv('smk', win(u, 12.05, 12.4, 12.9, 13.25));
+  const alarm = Math.max(win(u, 12.35, 12.5, 12.95, 13.2), OV.smk ? OV.smk.w * clamp(smk * 2 - .6) : 0);
+  const full = Math.max(ramp(u, 12.4, 12.55), alarm);
+  buildDark(v, nightCol(lerp(.36, .02, full)), [{ x: 1100, y: 800, rx: 900, ry: 600, a: .25 }, { x: 1431, y: 1190, rx: 230, ry: 190, a: .45 * open }], []);
   applyDark(c);
   for (const [x, y] of KT_BULBS) { glow(c, v, x, y, 40, 40, '255,222,170', .85); glow(c, v, x, y, 260, 260, '255,190,120', .16 + .12 * full); }
-  const la = win(u, 10.95, 11.1, 11.7, 11.85);
-  if (la > .002) glow(c, v, LEAK.x, LEAK.y - 13, 110, 60, '255,60,90', la * (.32 + .22 * Math.sin(t * 6)));
-  const smk = win(u, 12.05, 12.4, 12.9, 13.25);
+  const la = open * win(u, 11.1, 11.25, 11.7, 11.85);
+  if (la > .002) {
+    glow(c, v, CAB.sx, CAB.sy - 8, 70, 44, '255,60,90', la * (.36 + .24 * Math.sin(t * 6)));
+    // who controls what: the leak sensor has the smart socket cut the power
+    link(c, v, CAB.sx, CAB.sy - 10, 1112, 1031, la, t, { col: '255,60,90', hi: '255,210,215', bend: -.18 });
+  }
+  if (alarm > .004) KT_BULBS.forEach(([x, y], i) => link(c, v, 1198, 404, x, y + 14, alarm, t, { col: '255,60,90', hi: '255,210,215', ph: i * .3, bend: .12 }));
   if (smk > .002) {
     for (let i = 0; i < 18; i++) {
       const f = (t * .055 + i / 18) % 1;
@@ -1029,7 +1241,6 @@ function sceneKT(c, u, t) {
     glow(c, v, 1150, 470, 900, 130, '200,200,212', .34 * smk, 'source-over');
     glow(c, v, 900, 1075, 140, 90, '255,120,40', smk * (.38 + .2 * Math.sin(t * 13) * Math.sin(t * 7.3)));
   }
-  const alarm = win(u, 12.35, 12.5, 12.95, 13.2);
   if (alarm > .002) {
     const k = alarm * (.5 + .5 * Math.max(0, Math.sin(t * 8)));
     const g = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.max(W, H) * .78);
@@ -1140,6 +1351,11 @@ function render(u, t) {
     VIEWS[k] = SCENES[k](bctx, u, t);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = A[k]; ctx.drawImage(B, 0, 0); ctx.restore();
   }
+  if (RIP) {
+    const q = (t - RIP.t) / .6;
+    if (q >= 1 || q < 0) RIP = null;
+    else { ctx.save(); ctx.strokeStyle = `rgba(245,215,255,${.9 * (1 - q)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(RIP.x, RIP.y, 10 + 46 * ease(q), 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+  }
   const fl = win(u, 16.02, 16.24, 16.26, 16.55);
   if (fl > .002) glowS(ctx, W / 2, H / 2, Math.max(W, H) * .75, '203,1,255', .6 * fl);
   const ff = ramp(u, 19.45, 19.8);
@@ -1179,11 +1395,13 @@ const TAGS = [
   { sc: 'lr', x: 880, y: 1236, sz: 44, w: [7.4, 7.6, 8.55, 8.75], b: 'Temperature sensor', s: 'above threshold → AC' },
   { sc: 'lr', x: 1008, y: 1626, sz: 33, w: [7.85, 8.0, 8.55, 8.75], b: 'IR remote', s: 'sends the command' },
   { sc: 'lr', x: 2650, y: 712, sz: 110, w: [8.2, 8.4, 8.75, 8.9], b: 'Air conditioner', s: 'on · cooling' },
-  { sc: 'lr', x: 2960, y: 600, sz: 34, w: [13.55, 13.75, 14.45, 14.6], b: 'Motion sensor', s: 'security: armed' },
+  { sc: 'lr', x: 1865, y: 1010, sz: 0, w: [2.6, 2.7, 2.95, 3.08], b: 'Curtains', s: 'close at sunset', noring: true },
+  { sc: 'lr', x: 2960, y: 600, sz: 34, w: [13.74, 13.84, 14.42, 14.56], b: 'Motion sensor', s: 'security: armed', vs: 'd', alt: { u: 14.02, b: 'Motion sensor', s: 'movement detected', alert: true } },
+  { sc: 'lr', x: 2140, y: 1180, sz: 30, w: [13.74, 13.84, 14.42, 14.56], b: 'Window sensor', s: 'closed · armed', vs: 'u', alt: { u: 13.95, b: 'Window opened', s: 'alarm', alert: true } },
   { sc: 'lr', x: 1034, y: 1601, sz: 64, w: [14.7, 14.9, 15.5, 15.7], b: 'IotaWorx Core', s: 'local controller' },
   { sc: 'rd', x: 1930, y: 388, sz: 98, w: [9.35, 9.55, 10.25, 10.4], b: 'Radiator valve', s: '21 °C on schedule' },
   { sc: 'rd', x: 262, y: 640, sz: 40, w: [9.7, 9.9, 10.3, 10.45], b: 'Window sensor', s: 'closed', alt: { u: 10.02, b: 'Window open', s: 'radiator stops', alert: true } },
-  { sc: 'kt', x: 1352, y: 1335, sz: 28, w: [10.95, 11.1, 11.7, 11.85], b: 'Leak sensor', s: 'alarm · water under the sink', alert: true, pref: 'l' },
+  { sc: 'kt', x: 1468, y: 1257, sz: 24, w: [11.1, 11.25, 11.7, 11.85], b: 'Leak sensor', s: 'alarm · water under the sink', alert: true, pref: 'l', vs: 'd' },
   { sc: 'kt', x: 1198, y: 412, sz: 46, w: [12.3, 12.45, 12.9, 13.05], b: 'Smoke detector', s: 'alarm · smoke', alert: true }
 ];
 const arBox = $('#ar');
@@ -1193,6 +1411,19 @@ for (const T of TAGS) {
   el.innerHTML = '<div class="ring"></div><div class="lead"></div><div class="pill"><i></i><b></b><span></span></div>';
   el.querySelector('b').textContent = T.b; el.querySelector('span').textContent = T.s;
   arBox.appendChild(el); T.el = el; T.on = false; T.side = ''; T.state = 0;
+}
+// where the label of a tag goes: computed for the middle of the tag's window (camera at rest, notifications that are up then)
+function restSide(T) {
+  const uR = (T.w[1] + T.w[2]) / 2;
+  const v = view(camAt(T.sc === 'lr' ? (uR >= 12.9 ? K.lr2 : K.lr1) : K[T.sc], uR), IM[T.sc]);
+  const X = T.x * v.s + v.ox, Y = T.y * v.s + v.oy, r = T.noring ? 10 : clamp(T.sz * v.s * 1.9, 26, 160);
+  let top = 70;
+  for (const F of FADERS) if (F.toast && win(uR, ...F.w) > .05) top = Math.max(top, F.el.offsetTop + F.el.offsetHeight + 6);
+  const dx = (r / 2 + 54) * .788 + 6, roomR = W - (W > 760 ? 150 : 12) - X - dx, roomL = X - dx - 12;
+  // 'pref: l' = the label goes left when it fits there (the caption of that chapter is on the right)
+  const hs = T.pref === 'l' && roomL >= T.pw ? 'l' : roomR >= T.pw ? 'r' : roomL >= T.pw ? 'l' : roomR >= roomL ? 'r' : 'l';
+  // above the point unless that would put it under the top bar or a notification; 'vs' fixes it by hand
+  return hs + (T.vs || (Y - .616 * (r / 2 + 54) - 20 > top ? 'u' : 'd'));
 }
 function updateTags(u, A) {
   for (const T of TAGS) {
@@ -1217,11 +1448,10 @@ function updateTags(u, A) {
     // put the label where it fits; on narrow screens slide it back inside the viewport
     if (!T.pw) T.pw = T.el.querySelector('.pill').offsetWidth;
     const dx = (r / 2 + 54) * .788 + 6, roomR = W - (W > 760 ? 150 : 12) - X - dx, roomL = X - dx - 12;
-    // 'pref: l' = the label goes left when it fits there (the caption of that chapter is on the right)
-    const hs = T.pref === 'l' && roomL >= T.pw ? 'l' : roomR >= T.pw ? 'r' : roomL >= T.pw ? 'l' : roomR >= roomL ? 'r' : 'l';
+    // the side of the label is decided once, for the pose where the chapter rests: it never flips while the camera moves
+    if (!T.rs) T.rs = restSide(T);
+    const side = T.rs, hs = side[0];
     const sx = hs === 'r' ? Math.min(0, roomR - T.pw) : Math.max(0, T.pw - roomL);
-    // label above the point unless that would put it under the top bar or a notification
-    const side = hs + (Y - .616 * (r / 2 + 54) - 20 > TOPLIM ? 'u' : 'd');
     if (side !== T.side) { T.el.dataset.side = side; T.side = side; }
     T.el.style.transform = `translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`;
     T.el.style.setProperty('--r', r.toFixed(1) + 'px');
@@ -1243,7 +1473,7 @@ for (const cap of CAPS) {
   b.addEventListener('click', () => goNext());
   row.appendChild(b); cap.appendChild(row); cap._go = b;
 }
-const FADERS = [...document.querySelectorAll('.cap,.toast,.shield')].map(el => ({ el, w: el.dataset.w.split(',').map(Number), on: false, toast: el.classList.contains('toast') }));
+const FADERS = [...document.querySelectorAll('.cap,.toast,.shield,.panel')].map(el => ({ el, w: el.dataset.w.split(',').map(Number), on: false, toast: el.classList.contains('toast') }));
 let TOPLIM = 70;
 function updateFaders(u) {
   TOPLIM = 70;
@@ -1256,11 +1486,11 @@ function updateFaders(u) {
     if (F.toast && o > .05) { if (!F.bot) F.bot = F.el.offsetTop + F.el.offsetHeight + 6; TOPLIM = Math.max(TOPLIM, F.bot); }
   }
 }
-const CH = [['Evening', 1.8], ['Night light', 2.55], ['Lighting', 3.65], ['Socket', 4.85], ['Movie', 6.05], ['Climate', 7.25], ['Heating', 8.95], ['Leak', 10.55], ['Smoke', 11.85], ['Security', 13.2], ['Core', 14.6], ['Local', 16.4], ['Backup', 18.45]];
+const CH = [['Evening', 1.8], ['Night light', 2.55], ['Lighting', 3.65], ['Socket', 4.85], ['Movie', 6.05], ['Climate', 7.25], ['Heating', 8.95], ['Leak', 10.55], ['Smoke', 11.85], ['Security', 13.2], ['Alarm', 13.93], ['Core', 14.6], ['Local', 16.4], ['Backup', 18.45]];
 const rail = $('#rail');
 const scrollForU = (u) => journey.offsetTop + (sOfU(u) / SU) * (journey.offsetHeight - H);
 // STOPS: where each chapter "rests" (caption fully shown, the effect playing). One per caption, same order as CH.
-const STOPS = [2.15, 3.3, 4.5, 5.6, 6.85, 8.45, 10.15, 11.45, 12.7, 14.1, 15.3, 17.4, 19.25];
+const STOPS = [2.15, 3.3, 4.5, 5.6, 6.85, 8.45, 10.15, 11.45, 12.7, 13.6, 14.25, 15.3, 17.4, 19.25];
 CH.forEach(([name], i) => {
   const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', name);
   b.innerHTML = `<span>${name}</span><i></i>`;
@@ -1278,7 +1508,8 @@ function playTo(u1, sec, focus) {
 function goNext() {
   const u1 = STOPS.find(x => x > uCur + .2);
   // slow enough to watch what happens on the way: at least 2.2 s, longer for a longer chapter
-  if (u1 != null) return playTo(u1, clamp((u1 - uCur) * 2.3, 2.2, 5.5), true);
+  // (where the pace is below 1, inside the controller, the scroll distance counts: that ride is short)
+  if (u1 != null) return playTo(u1, clamp(Math.min(u1 - uCur, sOfU(u1) - sOfU(uCur)) * 2.3, 2.2, 5.5), true);
   const y1 = $('#how').getBoundingClientRect().top + window.scrollY;
   if (REDUCED) window.scrollTo(0, y1);
   else AUTO = { t0: performance.now(), dur: 2200, y0: window.scrollY, y1 };
@@ -1295,7 +1526,7 @@ function stepAuto(now) {
 }
 const stopAuto = () => { AUTO = null; };
 window.addEventListener('wheel', stopAuto, { passive: true });
-window.addEventListener('touchstart', (e) => { if (!e.target.closest('.go,.rail,#toTop')) stopAuto(); }, { passive: true });
+window.addEventListener('touchstart', (e) => { if (!e.target.closest('.go,.rail,#toTop,.panel')) stopAuto(); }, { passive: true });
 window.addEventListener('mousedown', (e) => { if (!e.target.closest('.go,.rail,#toTop')) stopAuto(); });
 window.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -1307,6 +1538,55 @@ window.addEventListener('keydown', (e) => {
 });
 const goIn = $('#goIn');
 goIn.addEventListener('click', () => goNext());
+
+/* ---------- click a device: it does what it does at home ---------- */
+// point = [x, y, radius] or rect = [x0, y0, x1, y1], in photo px; the small devices come first, the big areas last
+const HOT = [
+  { sc: 'lr', p: [2530, 1290, 30], f() { toggle('main'); fire('sw'); } },                    // wall switch → ceiling lamps
+  { sc: 'lr', p: [1110, 1515, 30], f() { toggle('tv'); fire('tv'); } },                      // socket → TV
+  { sc: 'lr', p: [1008, 1626, 22], f() { toggle('ac'); fire('ir'); } },                      // IR remote → AC
+  { sc: 'lr', p: [880, 1236, 30], f() { toggle('ac'); fire('temp'); fire('ir'); } },         // temperature → Core → remote → AC
+  { sc: 'lr', p: [2960, 600, 34], f() { toggle('main'); fire('pir'); } },                    // motion → light
+  { sc: 'lr', p: [1031, 1603, 34], f() { fire('core'); } },                                  // Core talks to everything
+  { sc: 'lr', p: [2650, 712, 120], f() { toggle('ac'); fire('ir'); } },
+  { sc: 'lr', r: [625, 1285, 925, 1690], f() { toggle('tv'); fire('tv'); } },
+  { sc: 'lr', r: [1575, 793, 2155, 1440], f() { toggle('cur'); } },                          // curtains
+  { sc: 'rd', p: [1930, 388, 70], f() { toggle('heat'); fire('heat'); } },                   // radiator valve
+  { sc: 'rd', p: [262, 640, 60], f() { toggle('wo'); fire('wo'); } },                        // window sensor
+  { sc: 'rd', r: [1380, 420, 1850, 1900], f() { toggle('heat'); fire('heat'); } },
+  { sc: 'kt', p: [1198, 400, 50], f() { toggle('smk'); } },                                  // smoke detector (test)
+  { sc: 'kt', r: [CAB.x0, CAB.y0, CAB.x1, CAB.y1], f() { toggle('cab'); } }                  // cabinet under the sink
+];
+function hotAt(px, py) {
+  if (uCur < 1.9) return null;
+  for (const h of HOT) {
+    const v = VIEWS[h.sc]; if (!v || !(LASTA[h.sc] > .6)) continue;
+    if (h.r) { const x = (px - v.ox) / v.s, y = (py - v.oy) / v.s; if (x >= h.r[0] && x <= h.r[2] && y >= h.r[1] && y <= h.r[3]) return h; }
+    else if (Math.hypot(px - (h.p[0] * v.s + v.ox), py - (h.p[1] * v.s + v.oy)) < Math.max(h.p[2] * v.s, 24)) return h;
+  }
+  return null;
+}
+const tip = $('#tip');
+let RIP = null;
+const overCap = (e) => CAPS.some(el => { if (el.style.visibility !== 'visible') return false; const b = el.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; });
+stage.addEventListener('click', (e) => {
+  if (e.target.closest('button,a') || overCap(e)) return;
+  const b = stage.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, h = hotAt(x, y);
+  if (!h) return;
+  h.f(); RIP = { x, y, t: performance.now() / 1000 }; tip.classList.add('used');
+});
+// the live panel: the same switches as buttons, and one scene that does it all
+const PBTN = [...document.querySelectorAll('#panel button[data-k]')].map(el => ({ el, k: el.dataset.k, on: null }));
+const PFIRE = { main: 'sw', tv: 'tv', ac: 'ir' };
+for (const B of PBTN) B.el.addEventListener('click', () => { toggle(B.k); if (PFIRE[B.k]) fire(PFIRE[B.k]); tip.classList.add('used'); });
+$('#goodNight').addEventListener('click', () => { setOV('main', 0); setOV('tv', 0); setOV('ac', 0); setOV('cur', 1); fire('core'); tip.classList.add('used'); });
+function updatePanel() {
+  for (const B of PBTN) { const on = (OV[B.k] && OV[B.k].on ? OV[B.k].t : VAL[B.k] || 0) > .5; if (on !== B.on) { B.on = on; B.el.classList.toggle('on', on); B.el.setAttribute('aria-pressed', on); } }
+}
+stage.addEventListener('mousemove', (e) => {
+  const b = stage.getBoundingClientRect(), on = !e.target.closest('button,a') && !overCap(e) && hotAt(e.clientX - b.left, e.clientY - b.top);
+  stage.style.cursor = on ? 'pointer' : '';
+});
 
 /* ---------- back to top ---------- */
 const toTop = $('#toTop'), veil = $('#veil');
@@ -1331,7 +1611,7 @@ const topBar = $('#top'), prog = $('#prog');
 // The film follows the scroll position through a critically damped spring (in scroll units):
 // it starts and stops softly, so the steps of a mouse wheel blend into one continuous move.
 const OMEGA = 12;
-let uCur = 0, sCur = -1, sVel = 0, last = performance.now(), pastOn = null, boLast = '';
+let uCur = 0, sCur = -1, sVel = 0, last = performance.now(), pastOn = null, boLast = '', LASTA = {};
 function tick(now) {
   const dt = Math.min(.1, Math.max(0, now - last) / 1000); last = now;
   const A0 = AUTO; if (A0) stepAuto(now);
@@ -1345,9 +1625,10 @@ function tick(now) {
     if (Math.abs(sCur - sT) < 4e-4 && Math.abs(sVel) < 2e-3) { sCur = sT; sVel = 0; }
   }
   uCur = uOfS(clamp(sCur, 0, SU));
+  stepOV(dt);
   if (r.bottom > 0 && r.top < H) {
-    const A = render(uCur, now / 1000);
-    updateIntro(uCur); updateTags(uCur, A); updateFaders(uCur); updateRail(uCur);
+    const A = render(uCur, now / 1000); LASTA = A;
+    updateIntro(uCur); updateTags(uCur, A); updateFaders(uCur); updateRail(uCur); updatePanel();
   }
   const past = r.bottom < H * .6;
   if (past !== pastOn) { pastOn = past; topBar.classList.toggle('solid', past); toTop.classList.toggle('on', past); }
