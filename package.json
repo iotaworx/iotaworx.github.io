@@ -1,0 +1,26 @@
+{
+  "name": "iotaworx-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IoTAWorx static website release package and deployment scripts",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "index.html",
+    ".nojekyll",
+    "assets/",
+    "photos/",
+    "products/",
+    "deploy/deploy.js",
+    "deploy/postinstall.js",
+    "README.md"
+  ],
+  "bin": {
+    "iotaworx-deploy": "./deploy/deploy.js"
+  },
+  "scripts": {
+    "postinstall": "node deploy/postinstall.js",
+    "deploy": "node deploy/deploy.js"
+  }
+}
