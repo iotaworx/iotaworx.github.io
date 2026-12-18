@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const sourceDir = path.resolve(__dirname, '..');
 const destinationDir = path.resolve(
-  process.env.DEPLOY_DIR || '/root/iotaworx/website'
+  process.env.DEPLOY_DIR || '/var/www/website'
 );
 
 // Project/development content that must never be published to the web root.
